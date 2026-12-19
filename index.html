@@ -307,7 +307,13 @@ function toman(v){return tomanFmt.format(Math.round(v))+' تومان'}
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
  document.querySelectorAll('.links button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- document.getElementById('navLinks').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(id==='sellTon'){requestAnimationFrame(()=>drawChart(candles,'sellTonChart'));}
+ document.getElementById('navLinks').classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+ // Canvas داخل صفحه مخفی اندازه صفر می‌گیرد؛ پس از نمایش صفحه دوباره رسمش می‌کنیم.
+ requestAnimationFrame(()=>{
+  if(id==='shop') drawChart(candles,'tonChart');
+  if(id==='sellTon') drawChart(candles,'sellTonChart');
+ });
 }
 document.querySelectorAll('.links button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
@@ -379,47 +385,91 @@ function zoomChart(factor){
 }
 function resetChartZoom(){chartZoom=1;chartEndOffset=0;updateZoomLabel();drawChart(candles)}
 
+async function fetchJsonWithTimeout(url,timeoutMs=12000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{
+  const response=await fetch(url,{cache:'no-store',headers:{'Accept':'application/json'},signal:controller.signal});
+  if(!response.ok) throw new Error('HTTP '+response.status);
+  return await response.json();
+ }finally{clearTimeout(timer)}
+}
+function orderbookToman(book){
+ if(!book||book.status==='failed')return null;
+ const ask=Number(book.asks?.[0]?.[0]);
+ const bid=Number(book.bids?.[0]?.[0]);
+ const last=Number(book.lastTradePrice);
+ const rial=Number.isFinite(ask)&&ask>0&&Number.isFinite(bid)&&bid>0
+  ?(ask+bid)/2:(Number.isFinite(last)&&last>0?last:null);
+ return rial===null?null:rial/10; // قیمت API ریال است؛ نمایش سایت تومان است.
+}
 async function getLiveMarket(){
- // یک درخواست عمومی، شامل بازارهای GRAM/IRT و USDT/IRT؛ قیمت‌ها در پاسخ نوبیتکس ریال هستند.
- const r=await fetch('https://apiv2.nobitex.ir/v3/orderbook/all',{cache:'no-store'});
- if(!r.ok)throw Error('Nobitex market API '+r.status);
- const j=await r.json();
- function mid(pair){
-  const book=j[pair];if(!book) return null;
-  const ask=Number(book.asks?.[0]?.[0]),bid=Number(book.bids?.[0]?.[0]);
-  const last=Number(book.lastTradePrice);
-  const rial=Number.isFinite(ask)&&ask>0&&Number.isFinite(bid)&&bid>0?(ask+bid)/2:(last>0?last:null);
-  return rial?rial/10:null;
+ // ابتدا پاسخ یک‌جای بازارها و در صورت نبودن نماد، endpoint اختصاصی را امتحان می‌کنیم.
+ let all=null;
+ try{all=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/all')}catch(e){/* fallback پایین‌تر */}
+ let gramBook=all?.GRAMIRT;
+ let usdtBook=all?.USDTIRT;
+ if(!gramBook){
+  gramBook=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/GRAMIRT');
  }
- const t=mid('GRAMIRT'),u=mid('USDTIRT');
- if(!t)throw Error('GRAMIRT market unavailable');
- tonToman=t;if(u)usdtToman=u;
+ if(!usdtBook){
+  try{usdtBook=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/USDTIRT')}catch(e){/* قیمت دلاری اختیاری است */}
+ }
+ const t=orderbookToman(gramBook),u=orderbookToman(usdtBook);
+ if(!t)throw new Error('بازار GRAMIRT در پاسخ نوبیتکس موجود نیست یا داده معتبر ندارد.');
+ tonToman=t;
+ if(u)usdtToman=u;
  tonUsd=(usdtToman&&tonToman)?tonToman/usdtToman:null;
- // نسبت استار به TON در اولین نرخ زنده کالیبره می‌شود؛ بعد از آن با تغییر TON، قیمت استارز و گیفت هم متناسب تغییر می‌کند.
  if(starTonRate===null&&tonUsd)starTonRate=CONFIG.starUsdRate/tonUsd;
- lastMarketUpdate=Date.now();updatePrices();
- document.getElementById('marketStatus').textContent='اتصال به بازار نوبیتکس · بررسی نرخ هر ۵ ثانیه';
- document.getElementById('updatedAt').textContent='آخرین بررسی: '+new Date(lastMarketUpdate).toLocaleTimeString('fa-IR');
+ lastMarketUpdate=Date.now();
+ updatePrices();
+ const status=document.getElementById('marketStatus');
+ if(status)status.textContent='اتصال برقرار است · نرخ بازار هر ۵ ثانیه بررسی می‌شود';
+ const updated=document.getElementById('updatedAt');
+ if(updated)updated.textContent='آخرین دریافت موفق: '+new Date(lastMarketUpdate).toLocaleTimeString('fa-IR');
 }
 async function getCandles(){
  const to=Math.floor(Date.now()/1000),from=to-24*60*60;
  const url=`https://apiv2.nobitex.ir/market/udf/history?symbol=GRAMIRT&resolution=60&from=${from}&to=${to}`;
- const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('Nobitex candle API '+r.status);
- const j=await r.json();if(j.s!=='ok'||!j.t?.length)throw Error('Candle history unavailable');
- candles=j.t.map((time,i)=>({time,open:Number(j.o[i])/10,high:Number(j.h[i])/10,low:Number(j.l[i])/10,close:Number(j.c[i])/10})).filter(x=>[x.open,x.high,x.low,x.close].every(Number.isFinite));
- drawChart(candles);drawChart(candles,'sellTonChart');
+ const j=await fetchJsonWithTimeout(url,15000);
+ if(j.s!=='ok'||!Array.isArray(j.t)||!j.t.length)throw new Error('برای این بازه کندلی از نوبیتکس دریافت نشد.');
+ const count=Math.min(j.t.length,j.o?.length||0,j.h?.length||0,j.l?.length||0,j.c?.length||0);
+ const next=[];
+ for(let i=0;i<count;i++){
+  const candle={time:Number(j.t[i]),open:Number(j.o[i])/10,high:Number(j.h[i])/10,low:Number(j.l[i])/10,close:Number(j.c[i])/10};
+  if([candle.time,candle.open,candle.high,candle.low,candle.close].every(Number.isFinite)&&candle.high>=candle.low)next.push(candle);
+ }
+ if(next.length<2)throw new Error('داده کندلی معتبر کافی نیست.');
+ candles=next;
+ drawChart(candles,'tonChart');
+ drawChart(candles,'sellTonChart');
 }
 let marketBusy=false,candleBusy=false;
 async function refreshMarket(){
  if(marketBusy)return;marketBusy=true;
  try{await getLiveMarket()}
- catch(e){document.getElementById('marketStatus').textContent=tonToman?'اختلال موقت در دریافت نرخ؛ آخرین قیمت معتبر نمایش داده می‌شود.':'دریافت نرخ زنده ناموفق بود؛ اتصال یا دسترسی API را بررسی کن.'}
+ catch(e){
+  const status=document.getElementById('marketStatus');
+  if(status)status.textContent=tonToman?'اختلال موقت؛ آخرین نرخ معتبر نمایش داده می‌شود.':'دریافت نرخ ناموفق بود: '+(e?.message||'خطای اتصال');
+  const sellStatus=document.getElementById('sellTonStatus');
+  if(sellStatus&&!tonToman)sellStatus.textContent='اتصال به منبع قیمت برقرار نشد؛ بعداً دوباره تلاش می‌شود.';
+ }
  finally{marketBusy=false}
 }
 async function refreshCandles(){
  if(candleBusy)return;candleBusy=true;
  try{await getCandles()}
- catch(e){drawChart(candles)}
+ catch(e){
+  if(!candles.length){
+   ['tonChart','sellTonChart'].forEach(id=>{
+    const canvas=document.getElementById(id);if(!canvas)return;
+    const ctx=canvas.getContext('2d'),r=canvas.getBoundingClientRect(),d=window.devicePixelRatio||1;
+    canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));
+    ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,r.width,r.height);
+    ctx.fillStyle='#9aa8bc';ctx.font='12px sans-serif';ctx.fillText('دریافت نمودار ناموفق بود؛ در حال تلاش مجدد…',12,Math.max(24,r.height/2));
+   });
+  }else{drawChart(candles,'tonChart');drawChart(candles,'sellTonChart')}
+ }
  finally{candleBusy=false}
 }
 
@@ -460,7 +510,7 @@ function sendOrder(item){
 }
 document.getElementById('tonQty').addEventListener('input',calculateTon);
 document.getElementById('starQty').addEventListener('input',calculateStars);
-window.addEventListener('resize',()=>{drawChart(candles);drawChart(candles,'sellTonChart')});
+window.addEventListener('resize',()=>requestAnimationFrame(()=>{drawChart(candles,'tonChart');drawChart(candles,'sellTonChart')}));
 renderGifts();updateZoomLabel();drawChart(candles);drawChart(candles,'sellTonChart');refreshMarket();refreshCandles();
 setInterval(refreshMarket,CONFIG.refreshMs);setInterval(refreshCandles,CONFIG.candleRefreshMs);
 </script>
