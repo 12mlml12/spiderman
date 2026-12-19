@@ -72,6 +72,14 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 .wallet-address{direction:ltr;text-align:left;word-break:break-all;background:#090f1a;border:1px solid var(--line);padding:10px;border-radius:10px;font-size:10px;color:#cbd5e4}
 .warning-note{border:1px solid #ffb45a55;background:#ffb45a10;color:#ffd49b;padding:11px 13px;border-radius:12px;font-size:11px;line-height:1.9;margin-top:12px}
 @media(max-width:780px){.extra-grid{grid-template-columns:1fr}.extra-panel{padding:17px}}
+.buy-form{display:grid;gap:13px;margin-top:18px}
+.buy-form label{display:block;color:#cbd5e4;font-size:12px;margin-bottom:6px}
+.buy-form input,.buy-form textarea{width:100%;background:#090f1a;color:white;border:1px solid var(--line);border-radius:11px;padding:12px;outline:none;font:inherit}
+.buy-form input:focus,.buy-form textarea:focus{border-color:var(--cyan)}
+.buy-form textarea{min-height:90px;resize:vertical}
+.buy-summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#56e0ee0c;border:1px solid #56e0ee30;border-radius:13px;padding:14px;font-size:12px}
+.buy-summary strong{color:var(--cyan);font-size:17px}
+.back-link{border:1px solid var(--line);background:#ffffff08;color:#dce7f5;border-radius:10px;padding:9px 13px;cursor:pointer}
 
 
 
@@ -223,6 +231,29 @@ a,button{-webkit-tap-highlight-color:transparent}
   </div>
 </section>
 
+<section class="page" id="buyTon">
+  <div class="wrap store-head">
+    <span class="eyebrow"><i class="pulse"></i> ثبت سفارش خرید TON</span>
+    <h1>اطلاعات دریافت TON</h1>
+    <p>آدرس کیف پولی را وارد کن که می‌خواهی TON به آن ارسال شود. پس از ثبت، پیام سفارش برای پشتیبانی آماده می‌شود.</p>
+  </div>
+  <div class="wrap section" style="padding-top:0">
+    <div class="extra-grid" style="max-width:720px;margin:0 auto">
+      <article class="extra-panel">
+        <button class="back-link" type="button" onclick="showPage('shop')">← بازگشت به فروشگاه</button>
+        <h2 style="margin-top:18px">فرم سفارش TON</h2>
+        <div class="buy-summary"><span>مقدار سفارش: <b id="buyTonQtyLabel">۱ TON</b></span><span>مبلغ تقریبی: <strong id="buyTonTotalLabel">در انتظار نرخ</strong></span></div>
+        <form class="buy-form" onsubmit="submitTonPurchase(event)">
+          <div><label for="buyerWallet">آدرس کیف پول دریافت‌کننده TON</label><input id="buyerWallet" type="text" required maxlength="160" placeholder="آدرس کیف پول Tonkeeper را وارد کن" dir="ltr"></div>
+          <div><label for="buyerComment">کامنت / توضیحات (اختیاری)</label><textarea id="buyerComment" maxlength="500" placeholder="اگر توضیحی برای سفارش داری بنویس"></textarea></div>
+          <p class="note">آدرس کیف پول را با دقت بررسی کن. ثبت فرم به‌معنای پرداخت یا ارسال خودکار TON نیست؛ هماهنگی و تأیید سفارش با پشتیبانی انجام می‌شود.</p>
+          <button class="btn widebtn" type="submit">ثبت سفارش و ارسال اطلاعات به پشتیبانی</button>
+        </form>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="page" id="shop">
   <div class="wrap store-head"><span class="eyebrow"><i class="pulse"></i> فروشگاه رسمی Spider man</span><h1>محصول موردنظرت رو انتخاب کن</h1><p>قیمت‌ها به تومان هستند. نرخ TON مستقیماً از بازار تومانی صرافی نوبیتکس دریافت و خودکار به‌روزرسانی می‌شود.</p></div>
   <div class="wrap grid">
@@ -238,7 +269,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       <div class="fieldrow"><input id="tonQty" type="number" min="0.0001" step="0.01" value="1" placeholder="مقدار TON"><button class="btn" onclick="calculateTon()">محاسبه</button></div>
       <div class="result"><span class="sub">قیمت فروش با ۲۰,۰۰۰ تومان سود روی هر TON</span><strong id="tonTotal">— تومان</strong></div>
       <p class="note">مبنای قیمت، میانگین بهترین سفارش خرید و فروش بازار GRAM/IRT نوبیتکس (معادل ۱:۱ تون طبق تبدیل نوبیتکس) است؛ نرخ خام ریالی به تومان تبدیل می‌شود و ۲۰,۰۰۰ تومان سود فروشگاه به هر TON اضافه می‌شود. نرخ بازار تقریباً هر ۵ ثانیه بررسی می‌شود.</p>
-      <button class="btn widebtn" onclick="sendOrder('خرید یا فروش TON')">ثبت سفارش TON</button>
+      <button class="btn widebtn" onclick="openTonPurchase()">ثبت سفارش خرید TON</button>
     </article>
 
     <article class="product">
@@ -362,13 +393,13 @@ function drawChart(data,canvasId='tonChart'){
  const y=v=>pad.t+(hi-v)/span*(h-pad.t-pad.b);
  ctx.strokeStyle='#ffffff16';ctx.lineWidth=1;
  for(let j=0;j<4;j++){const yy=pad.t+j*(h-pad.t-pad.b)/3;ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke()}
- const slot=(w-pad.l-pad.r)/view.length,bodyW=Math.max(2,Math.min(9,slot*.62));
+ const slot=(w-pad.l-pad.r)/view.length,bodyW=Math.max(1.4,Math.min(4,slot*.34));
  view.forEach((k,i)=>{
   const x=pad.l+i*slot+slot/2,up=k.close>=k.open,color=up?'#40d7a0':'#ff6478';
-  ctx.strokeStyle=color;ctx.lineWidth=1.25;ctx.beginPath();ctx.moveTo(x,y(k.high));ctx.lineTo(x,y(k.low));ctx.stroke();
+  ctx.strokeStyle=color;ctx.lineWidth=.85;ctx.beginPath();ctx.moveTo(x,y(k.high));ctx.lineTo(x,y(k.low));ctx.stroke();
   const top=Math.min(y(k.open),y(k.close)),bottom=Math.max(y(k.open),y(k.close)),bodyH=Math.max(1.5,bottom-top);
   // کندل توخالی: فقط کادر رنگی رسم می‌شود و داخل آن شفاف می‌ماند.
-  ctx.fillStyle='rgba(0,0,0,0)';ctx.strokeStyle=color;ctx.lineWidth=1.35;ctx.beginPath();ctx.rect(x-bodyW/2,top,bodyW,bodyH);ctx.fill();ctx.stroke();
+  ctx.fillStyle='rgba(0,0,0,0)';ctx.strokeStyle=color;ctx.lineWidth=.9;ctx.beginPath();ctx.rect(x-bodyW/2,top,bodyW,bodyH);ctx.fill();ctx.stroke();
  });
 }
 function updateZoomLabel(){
@@ -404,19 +435,29 @@ function orderbookToman(book){
  return rial===null?null:rial/10; // قیمت API ریال است؛ نمایش سایت تومان است.
 }
 async function getLiveMarket(){
- // ابتدا پاسخ یک‌جای بازارها و در صورت نبودن نماد، endpoint اختصاصی را امتحان می‌کنیم.
+ // منبع اصلی: اردربوک GRAM/IRT و USDT/IRT نوبیتکس.
+ // در صورت ناقص بودن اردربوک، از آمار عمومی همان بازارها استفاده می‌کنیم.
  let all=null;
- try{all=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/all')}catch(e){/* fallback پایین‌تر */}
- let gramBook=all?.GRAMIRT;
- let usdtBook=all?.USDTIRT;
- if(!gramBook){
-  gramBook=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/GRAMIRT');
+ try{all=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/all')}catch(e){/* fallback آمار بازار */}
+ let t=orderbookToman(all?.GRAMIRT),u=orderbookToman(all?.USDTIRT);
+ let priceSource='orderbook';
+ if(!t){
+  const stats=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/market/stats?srcCurrency=gram%2Cusdt&dstCurrency=rls');
+  if(stats?.status!=='ok'||!stats.stats)throw new Error('پاسخ معتبر از بازار نوبیتکس دریافت نشد.');
+  function statsToman(key){
+   const m=stats.stats[key];if(!m)return null;
+   const latest=Number(m.latest),mark=Number(m.mark);
+   const sell=Number(m.bestSell),buy=Number(m.bestBuy);
+   const rial=Number.isFinite(latest)&&latest>0?latest:
+    (Number.isFinite(sell)&&sell>0&&Number.isFinite(buy)&&buy>0?(sell+buy)/2:
+     (Number.isFinite(mark)&&mark>0?mark:null));
+   return rial===null?null:rial/10;
+  }
+  t=statsToman('gram-rls');
+  if(!u)u=statsToman('usdt-rls');
+  priceSource='market-stats';
  }
- if(!usdtBook){
-  try{usdtBook=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/USDTIRT')}catch(e){/* قیمت دلاری اختیاری است */}
- }
- const t=orderbookToman(gramBook),u=orderbookToman(usdtBook);
- if(!t)throw new Error('بازار GRAMIRT در پاسخ نوبیتکس موجود نیست یا داده معتبر ندارد.');
+ if(!t)throw new Error('قیمت GRAM/IRT در پاسخ نوبیتکس موجود نیست.');
  tonToman=t;
  if(u)usdtToman=u;
  tonUsd=(usdtToman&&tonToman)?tonToman/usdtToman:null;
@@ -424,7 +465,9 @@ async function getLiveMarket(){
  lastMarketUpdate=Date.now();
  updatePrices();
  const status=document.getElementById('marketStatus');
- if(status)status.textContent='اتصال برقرار است · نرخ بازار هر ۵ ثانیه بررسی می‌شود';
+ if(status)status.textContent=priceSource==='orderbook'
+  ?'اتصال برقرار است · نرخ زنده از اردربوک نوبیتکس'
+  :'اتصال برقرار است · نرخ از آمار بازار نوبیتکس';
  const updated=document.getElementById('updatedAt');
  if(updated)updated.textContent='آخرین دریافت موفق: '+new Date(lastMarketUpdate).toLocaleTimeString('fa-IR');
 }
@@ -503,10 +546,42 @@ function confirmTonSale(){
 document.getElementById('sellTonQty')?.addEventListener('input',calculateSellTon);
 
 
+function openTonPurchase(){
+  const q=Number(document.getElementById('tonQty').value);
+  if(!Number.isFinite(q)||q<=0){toast('مقدار معتبر TON وارد کن.');return}
+  calculateTon();
+  document.getElementById('buyTonQtyLabel').textContent=q+' TON';
+  document.getElementById('buyTonTotalLabel').textContent=document.getElementById('tonTotal').textContent;
+  document.getElementById('buyerWallet').value='';
+  document.getElementById('buyerComment').value='';
+  showPage('buyTon');
+}
+function submitTonPurchase(event){
+  event.preventDefault();
+  const wallet=document.getElementById('buyerWallet').value.trim();
+  const comment=document.getElementById('buyerComment').value.trim();
+  const q=Number(document.getElementById('tonQty').value);
+  if(!wallet){toast('آدرس کیف پول را وارد کن.');return}
+  calculateTon();
+  const total=document.getElementById('tonTotal').textContent;
+  const msg='سلام، درخواست خرید TON از فروشگاه Spider man دارم.\\nمقدار: '+q+' TON\\nمبلغ محاسبه‌شده: '+total+'\\nآدرس کیف پول دریافت‌کننده: '+wallet+'\\nتوضیحات: '+(comment||'ندارد')+'\\nلطفاً سفارش را بررسی و راهنمایی کنید.';
+  const choice=confirm('برای ارسال سفارش به پشتیبانی اول (@izorr) گزینه OK را بزن؛ برای پشتیبانی دوم (@dwmao) گزینه Cancel را انتخاب کن.');
+  window.open(CONFIG.supportLinks[choice?0:1]+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  toast('پیام سفارش آماده شد؛ در تلگرام آن را بررسی و ارسال کن.');
+}
 function sendOrder(item){
- const message=encodeURIComponent('سلام، برای '+item+' از فروشگاه Spider man درخواست ثبت سفارش دارم.');
+ let text='سلام، برای '+item+' از فروشگاه Spider man درخواست ثبت سفارش دارم.';
+ if(item==='خرید تلگرام استارز'){
+  calculateStars();
+  const qty=Number(document.getElementById('starQty').value);
+  const total=document.getElementById('starTotal').textContent;
+  if(!Number.isFinite(qty)||qty<50){toast('حداقل خرید ۵۰ استارز است.');return}
+  text+='\nتعداد استارز: '+qty+' عدد\nمبلغ قابل پرداخت: '+total;
+ }
+ const message=encodeURIComponent(text);
  const choice=confirm('برای پیام به پشتیبانی اول (@izorr) گزینه OK را بزن؛ برای پشتیبانی دوم (@dwmao) گزینه Cancel را انتخاب کن.');
  window.open(CONFIG.supportLinks[choice?0:1]+'?text='+message,'_blank','noopener');
+ toast('پیام آماده شد؛ در تلگرام آن را بررسی و ارسال کن.');
 }
 document.getElementById('tonQty').addEventListener('input',calculateTon);
 document.getElementById('starQty').addEventListener('input',calculateStars);
