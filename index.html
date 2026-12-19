@@ -195,7 +195,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="cards">
       <article class="card"><div class="ico">✦</div><h3>تلگرام پرمیوم</h3><p>پلن‌های اشتراک تلگرام پرمیوم را انتخاب کن و برای ثبت سفارش به پشتیبانی پیام بده.</p></article>
       <article class="card"><div class="ico">⭐</div><h3>استارز و گیفت</h3><p>خرید استارز با حداقل ۵۰ عدد و تهیه گیفت‌های استارزی با محاسبه قیمت بر اساس تعداد ستاره.</p></article>
-      <article class="card"><div class="ico">◈</div><h3>ارز TON</h3><p>مشاهده نمودار قیمت ۲۴ ساعته، تبدیل ارزش دلاری به تومان و محاسبه قیمت فروش با سود فروشگاه.</p></article>
+      <article class="card"><div class="ico">◈</div><h3>ارز TON</h3><p>مشاهده نمودار تاریخی قیمت TON در ۷ روز اخیر، تبدیل ارزش دلاری به تومان و محاسبه قیمت فروش با سود فروشگاه.</p></article>
     </div>
     <div class="trust"><div><b>✓</b>محاسبه قیمت به تومان</div><div><b>↻</b>به‌روزرسانی نرخ بازار</div><div><b>⚡</b>ارتباط مستقیم با پشتیبانی</div></div>
 </div>
@@ -217,7 +217,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <div class="sub">نرخ هر TON</div>
         <div class="bigprice" id="sellTonRate">در حال دریافت…</div>
         <div class="status"><i class="pulse"></i><span id="sellTonStatus">در انتظار دریافت نرخ بازار</span></div>
-        <div class="chart-tools"><span>نمودار کندلی ۲۴ ساعت اخیر · منبع داده: نوبیتکس GRAM/IRT</span></div>
+        <div class="chart-tools"><span>نمودار کندلی ۷ روز اخیر · منبع داده: نوبیتکس GRAM/IRT</span></div>
         <div class="chart"><canvas id="sellTonChart" aria-label="نمودار کندلی نرخ TON" role="img"></canvas></div>
         <div class="fieldrow"><input id="sellTonQty" type="number" min="0.01" step="0.01" placeholder="مقدار TON برای فروش" value="1"><button class="btn" type="button" onclick="calculateSellTon()">محاسبه</button></div>
         <div class="result"><span class="sub">مبلغ تقریبی دریافتی</span><strong id="sellTonTotal">— تومان</strong></div>
@@ -263,7 +263,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       <div class="bigprice" id="tonUsd">در حال دریافت…</div>
       <div class="sub" id="tonMarketToman">معادل تومانی بازار: —</div>
       <div class="status" style="margin-top:8px"><i class="pulse"></i><span id="marketStatus">در حال دریافت اطلاعات بازار…</span></div>
-      <div class="chart-tools" aria-label="کنترل بزرگ‌نمایی نمودار"><button type="button" onclick="zoomChart(1.35)" aria-label="بزرگ‌نمایی نمودار">＋ زوم</button><button type="button" onclick="zoomChart(1/1.35)" aria-label="کوچک‌نمایی نمودار">－ زوم</button><button type="button" onclick="resetChartZoom()">نمایش کامل</button><span id="zoomLabel">۲۴ ساعت</span></div>
+      <div class="chart-tools" aria-label="کنترل بزرگ‌نمایی نمودار"><button type="button" onclick="zoomChart(1.35)" aria-label="بزرگ‌نمایی نمودار">＋ زوم</button><button type="button" onclick="zoomChart(1/1.35)" aria-label="کوچک‌نمایی نمودار">－ زوم</button><button type="button" onclick="resetChartZoom()">نمایش کامل</button><span id="zoomLabel">۷ روز</span></div>
       <div class="chart"><canvas id="tonChart" aria-label="نمودار کندل توخالی قیمت در بازه قابل زوم" role="img"></canvas></div>
       <div class="chart-meta"><span>کندل‌های یک‌ساعته · برای بزرگ‌نمایی از دکمه‌ها استفاده کن</span><span id="updatedAt">منبع: نوبیتکس</span></div>
       <div class="fieldrow"><input id="tonQty" type="number" min="0.0001" step="0.01" value="1" placeholder="مقدار TON"><button class="btn" onclick="calculateTon()">محاسبه</button></div>
@@ -393,18 +393,18 @@ function drawChart(data,canvasId='tonChart'){
  const y=v=>pad.t+(hi-v)/span*(h-pad.t-pad.b);
  ctx.strokeStyle='#ffffff16';ctx.lineWidth=1;
  for(let j=0;j<4;j++){const yy=pad.t+j*(h-pad.t-pad.b)/3;ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke()}
- const slot=(w-pad.l-pad.r)/view.length,bodyW=Math.max(1.4,Math.min(4,slot*.34));
+ const slot=(w-pad.l-pad.r)/view.length,bodyW=Math.max(2,Math.min(9,slot*.62));
  view.forEach((k,i)=>{
   const x=pad.l+i*slot+slot/2,up=k.close>=k.open,color=up?'#40d7a0':'#ff6478';
-  ctx.strokeStyle=color;ctx.lineWidth=.85;ctx.beginPath();ctx.moveTo(x,y(k.high));ctx.lineTo(x,y(k.low));ctx.stroke();
+  ctx.strokeStyle=color;ctx.lineWidth=1.25;ctx.beginPath();ctx.moveTo(x,y(k.high));ctx.lineTo(x,y(k.low));ctx.stroke();
   const top=Math.min(y(k.open),y(k.close)),bottom=Math.max(y(k.open),y(k.close)),bodyH=Math.max(1.5,bottom-top);
   // کندل توخالی: فقط کادر رنگی رسم می‌شود و داخل آن شفاف می‌ماند.
-  ctx.fillStyle='rgba(0,0,0,0)';ctx.strokeStyle=color;ctx.lineWidth=.9;ctx.beginPath();ctx.rect(x-bodyW/2,top,bodyW,bodyH);ctx.fill();ctx.stroke();
+  ctx.fillStyle='rgba(0,0,0,0)';ctx.strokeStyle=color;ctx.lineWidth=1.35;ctx.beginPath();ctx.rect(x-bodyW/2,top,bodyW,bodyH);ctx.fill();ctx.stroke();
  });
 }
 function updateZoomLabel(){
- const count=Math.max(4,Math.ceil(24/chartZoom));
- const label=count>=24?'۲۴ ساعت':count+' ساعت';
+ const count=Math.max(4,Math.ceil(168/chartZoom));
+ const label=count>=168?'۷ روز':count>=24?Math.round(count/24)+' روز':count+' ساعت';
  const el=document.getElementById('zoomLabel');if(el)el.textContent=label;
 }
 function zoomChart(factor){
@@ -435,29 +435,19 @@ function orderbookToman(book){
  return rial===null?null:rial/10; // قیمت API ریال است؛ نمایش سایت تومان است.
 }
 async function getLiveMarket(){
- // منبع اصلی: اردربوک GRAM/IRT و USDT/IRT نوبیتکس.
- // در صورت ناقص بودن اردربوک، از آمار عمومی همان بازارها استفاده می‌کنیم.
+ // ابتدا پاسخ یک‌جای بازارها و در صورت نبودن نماد، endpoint اختصاصی را امتحان می‌کنیم.
  let all=null;
- try{all=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/all')}catch(e){/* fallback آمار بازار */}
- let t=orderbookToman(all?.GRAMIRT),u=orderbookToman(all?.USDTIRT);
- let priceSource='orderbook';
- if(!t){
-  const stats=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/market/stats?srcCurrency=gram%2Cusdt&dstCurrency=rls');
-  if(stats?.status!=='ok'||!stats.stats)throw new Error('پاسخ معتبر از بازار نوبیتکس دریافت نشد.');
-  function statsToman(key){
-   const m=stats.stats[key];if(!m)return null;
-   const latest=Number(m.latest),mark=Number(m.mark);
-   const sell=Number(m.bestSell),buy=Number(m.bestBuy);
-   const rial=Number.isFinite(latest)&&latest>0?latest:
-    (Number.isFinite(sell)&&sell>0&&Number.isFinite(buy)&&buy>0?(sell+buy)/2:
-     (Number.isFinite(mark)&&mark>0?mark:null));
-   return rial===null?null:rial/10;
-  }
-  t=statsToman('gram-rls');
-  if(!u)u=statsToman('usdt-rls');
-  priceSource='market-stats';
+ try{all=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/all')}catch(e){/* fallback پایین‌تر */}
+ let gramBook=all?.GRAMIRT;
+ let usdtBook=all?.USDTIRT;
+ if(!gramBook){
+  gramBook=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/GRAMIRT');
  }
- if(!t)throw new Error('قیمت GRAM/IRT در پاسخ نوبیتکس موجود نیست.');
+ if(!usdtBook){
+  try{usdtBook=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/USDTIRT')}catch(e){/* قیمت دلاری اختیاری است */}
+ }
+ const t=orderbookToman(gramBook),u=orderbookToman(usdtBook);
+ if(!t)throw new Error('بازار GRAMIRT در پاسخ نوبیتکس موجود نیست یا داده معتبر ندارد.');
  tonToman=t;
  if(u)usdtToman=u;
  tonUsd=(usdtToman&&tonToman)?tonToman/usdtToman:null;
@@ -465,14 +455,12 @@ async function getLiveMarket(){
  lastMarketUpdate=Date.now();
  updatePrices();
  const status=document.getElementById('marketStatus');
- if(status)status.textContent=priceSource==='orderbook'
-  ?'اتصال برقرار است · نرخ زنده از اردربوک نوبیتکس'
-  :'اتصال برقرار است · نرخ از آمار بازار نوبیتکس';
+ if(status)status.textContent='اتصال برقرار است · نرخ بازار هر ۵ ثانیه بررسی می‌شود';
  const updated=document.getElementById('updatedAt');
  if(updated)updated.textContent='آخرین دریافت موفق: '+new Date(lastMarketUpdate).toLocaleTimeString('fa-IR');
 }
 async function getCandles(){
- const to=Math.floor(Date.now()/1000),from=to-24*60*60;
+ const to=Math.floor(Date.now()/1000),from=to-7*24*60*60;
  const url=`https://apiv2.nobitex.ir/market/udf/history?symbol=GRAMIRT&resolution=60&from=${from}&to=${to}`;
  const j=await fetchJsonWithTimeout(url,15000);
  if(j.s!=='ok'||!Array.isArray(j.t)||!j.t.length)throw new Error('برای این بازه کندلی از نوبیتکس دریافت نشد.');
