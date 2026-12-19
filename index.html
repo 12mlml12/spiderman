@@ -11,19 +11,161 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#153b4b66,transparent 34%),radial-gradient(ellipse at 8% 25%,#391b3b55,transparent 30%),var(--bg);color:var(--white);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}button,input{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
 header{position:sticky;top:0;z-index:30;background:#080b13dc;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px}.brand>span:last-child{font-family:'Orbitron',sans-serif;font-weight:900;letter-spacing:1.5px;text-shadow:0 0 18px #ff526855}.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(140deg,#ff5268,#8e2444 55%,#293f83);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 26px #ff526833}.links{display:flex;gap:7px}.links button,.menu{background:none;border:0;color:var(--muted);padding:10px 16px;border-radius:12px;cursor:pointer}.links button.active,.links button:hover{background:#ffffff10;color:white}.btn{border:0;border-radius:13px;padding:12px 19px;font-weight:800;cursor:pointer;background:linear-gradient(110deg,var(--cyan),#8aa4ff);color:#06121b;box-shadow:0 8px 25px #56e0ee20}.btn.red{background:linear-gradient(110deg,#ff5268,#ff9a76);color:#21070c}.btn.ghost{background:#ffffff08;color:white;border:1px solid var(--line);box-shadow:none}.menu{display:none;font-size:22px}
 .page{display:none;animation:fade .3s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.hero{padding:82px 0 58px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #56e0ee40;background:#56e0ee0d;color:var(--cyan);padding:7px 13px;border-radius:30px;font-size:12px}.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(37px,5vw,62px);line-height:1.35;letter-spacing:-1.5px;margin:20px 0 14px;font-weight:900}h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,#ff6478,#ffb08a,var(--cyan));background-clip:text;-webkit-background-clip:text}.hero p{color:var(--muted);line-height:2.15;font-size:15px;max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-art{height:350px;position:relative;display:grid;place-items:center}.spider-orb{width:250px;height:250px;border-radius:50%;display:grid;place-items:center;font-size:100px;background:radial-gradient(circle at 34% 25%,#ffb2ba,#e72d53 40%,#3b183a 75%);box-shadow:0 0 90px #e72d5350,inset -20px -20px 40px #170d2d}.orbit{position:absolute;width:360px;height:125px;border:1px solid #56e0ee66;border-radius:50%;transform:rotate(-28deg)}.orbit.two{width:390px;height:155px;transform:rotate(38deg);border-color:#ff647866}.float{position:absolute;background:#121e30eF;border:1px solid #ffffff20;padding:12px 16px;border-radius:15px;backdrop-filter:blur(10px);box-shadow:0 12px 30px #0005}.float b{display:block;font-size:16px}.float small{color:var(--muted)}.f1{top:27px;right:0}.f2{bottom:24px;left:0}
+.hero{padding:82px 0 58px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #56e0ee40;background:#56e0ee0d;color:var(--cyan);padding:7px 13px;border-radius:30px;font-size:12px}.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(37px,5vw,62px);line-height:1.35;letter-spacing:-1.5px;margin:20px 0 14px;font-weight:900}h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,#ff6478,#ffb08a,var(--cyan));background-clip:text;-webkit-background-clip:text}.hero p{color:var(--muted);line-height:2.15;font-size:15px;max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-art{height:350px;position:relative;display:grid;place-items:center}.spider-orb{width:250px;height:250px;border-radius:50%;display:grid;place-items:center;font-size:100px;background:radial-gradient(circle at 34% 25%,#ffb2ba,#e72d53 40%,#3b183a 75%);box-shadow:0 0 90px #e72d5350,inset -20px -20px 40px #170d2d}
+/* Animated Spider-Man orb */
+.spider-orb{
+  position:relative;
+  isolation:isolate;
+  animation:spiderFloat 3.8s ease-in-out infinite, spiderGlow 3.8s ease-in-out infinite;
+  transform-origin:center;
+}
+.spider-orb::before,.spider-orb::after{
+  content:"";
+  position:absolute;
+  inset:-13px;
+  border-radius:50%;
+  border:1px solid #ff647866;
+  z-index:-1;
+  animation:spiderRing 8s linear infinite;
+}
+.spider-orb::after{
+  inset:-25px;
+  border-color:#56e0ee55;
+  animation-direction:reverse;
+  animation-duration:11s;
+}
+@keyframes spiderFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-13px) scale(1.035)}
+}
+@keyframes spiderGlow{
+  0%,100%{box-shadow:0 0 65px #e72d5345,inset -20px -20px 40px #170d2d}
+  50%{box-shadow:0 0 110px #ff526888,inset -20px -20px 40px #170d2d}
+}
+@keyframes spiderRing{
+  from{transform:rotate(0deg) scaleX(1.12)}
+  to{transform:rotate(360deg) scaleX(1.12)}
+}
+.orbit{animation:orbitDrift 14s ease-in-out infinite alternate}
+.orbit.two{animation-duration:18s;animation-direction:alternate-reverse}
+@keyframes orbitDrift{
+  from{transform:rotate(-28deg) scale(1)}
+  to{transform:rotate(-18deg) scale(1.06)}
+}
+@media(prefers-reduced-motion:reduce){
+  .spider-orb,.spider-orb::before,.spider-orb::after,.orbit,.orbit.two{animation:none!important}
+}
+.orbit{position:absolute;width:360px;height:125px;border:1px solid #56e0ee66;border-radius:50%;transform:rotate(-28deg)}.orbit.two{width:390px;height:155px;transform:rotate(38deg);border-color:#ff647866}.float{position:absolute;background:#121e30eF;border:1px solid #ffffff20;padding:12px 16px;border-radius:15px;backdrop-filter:blur(10px);box-shadow:0 12px 30px #0005}.float b{display:block;font-size:16px}.float small{color:var(--muted)}.f1{top:27px;right:0}.f2{bottom:24px;left:0}
 .section{padding:45px 0 65px}.heading{text-align:center;margin-bottom:28px}.heading h2{font-size:29px;margin:0 0 8px}.heading p{color:var(--muted);margin:0;font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card,.product{background:linear-gradient(145deg,#151f30,#0e1522);border:1px solid var(--line);border-radius:21px;padding:23px}.ico{width:49px;height:49px;border-radius:15px;display:grid;place-items:center;background:#56e0ee14;color:var(--cyan);font-size:23px;margin-bottom:15px}.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.95}.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.trust div{border:1px solid var(--line);background:#ffffff05;border-radius:15px;padding:15px;color:#cbd5e4;font-size:12px}.trust b{color:var(--green);margin-left:8px}
 .store-head{padding:48px 0 25px}.store-head h1{font-size:39px;margin:15px 0 7px}.store-head p{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;padding-bottom:65px}.product.wide{grid-column:1/-1}.product-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}.prod-name{display:flex;align-items:center;gap:12px}.prod-name .ico{margin:0}.prod-name h2{font-size:18px;margin:0}.prod-name small{color:var(--muted);font-size:11px}.pill{border:1px solid #40d7a044;color:var(--green);background:#40d7a011;border-radius:20px;padding:6px 10px;font-size:10px;white-space:nowrap}.sub{font-size:12px;color:var(--muted)}.bigprice{font-size:29px;font-weight:900;direction:ltr;text-align:right;margin:5px 0}.bigprice small{font-size:12px;color:var(--muted);font-weight:400}.status{font-size:11px;color:var(--green);display:flex;align-items:center;gap:7px}.chart-tools{display:flex;align-items:center;justify-content:flex-start;gap:7px;margin-top:13px}.chart-tools button{background:#ffffff0a;color:#dce7f5;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer}.chart-tools button:hover{border-color:var(--cyan);color:var(--cyan)}.chart-tools span{font-size:10px;color:var(--muted);margin-right:auto}.chart{height:155px;max-width:100%;background:#090f1a;border:1px solid var(--line);border-radius:14px;margin-top:8px;padding:7px;overflow:hidden}.chart canvas{width:100%;height:100%;display:block}.chart-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:8px;gap:10px}.fieldrow{display:flex;gap:9px;margin-top:16px}.fieldrow input{min-width:0;width:100%;background:#090f1a;color:white;border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}.fieldrow input:focus{border-color:var(--cyan)}.result{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#56e0ee0c;border:1px solid #56e0ee30;border-radius:13px;padding:14px;margin-top:13px}.result strong{color:var(--cyan);font-size:19px}.note{font-size:10px;color:var(--muted);line-height:1.9;margin:12px 0 0}.widebtn{width:100%;margin-top:15px}.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.gift{border:1px solid var(--line);background:#ffffff05;border-radius:15px;padding:15px}.gift-animation{width:76px;height:76px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;overflow:hidden}.gift-animation tgs-player{width:76px;height:76px;display:block}.gift-animation img{width:72px;height:72px;object-fit:contain}.gift b{display:block;margin:6px 0 2px}.gift small{color:var(--muted);font-size:11px}.gift .giftprice{color:var(--cyan);font-weight:800;font-size:14px;margin-top:8px}.gift button{width:100%;margin-top:10px;border:1px solid #56e0ee44;background:#56e0ee10;color:var(--cyan);padding:8px;border-radius:9px;cursor:pointer}.premium-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.premium{padding:16px;border:1px solid var(--line);border-radius:14px;background:#ffffff05}.premium b{display:block}.premium span{font-size:11px;color:var(--muted)}.premium button{display:block;width:100%;margin-top:12px;background:#56e0ee12;color:var(--cyan);border:1px solid #56e0ee44;border-radius:9px;padding:9px;cursor:pointer}.premium.unavailable{opacity:.55;border-style:dashed}.premium.unavailable button{background:#ffffff08;color:#9aa8bc;border-color:#ffffff20;cursor:not-allowed}.premium .availability{display:block;margin-top:5px;color:var(--green);font-size:10px}.premium.unavailable .availability{color:#ff8292}
 .contacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.contact{border:1px solid var(--line);background:#ffffff08;padding:10px 14px;border-radius:12px;font-size:12px;color:#dce7f5}.contact:hover{border-color:var(--cyan)}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.toast{position:fixed;z-index:60;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#17253a;border:1px solid #ffffff25;border-radius:12px;padding:12px 17px;transition:.25s;max-width:90%;font-size:12px}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:780px){.hero{grid-template-columns:1fr;text-align:center;padding:53px 0 30px}.hero p{margin:auto}.actions{justify-content:center}.hero-art{height:290px}.spider-orb{width:205px;height:205px;font-size:80px}.orbit{width:300px}.orbit.two{width:330px}.cards,.trust{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.product.wide{grid-column:auto}.links{display:none;position:absolute;top:76px;right:4%;left:4%;background:#111827;border:1px solid var(--line);border-radius:14px;padding:10px;flex-direction:column}.links.open{display:flex}.menu{display:block}.nav>.btn{display:none}.store-head h1{font-size:31px}.gift-grid,.premium-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.gift-grid,.premium-grid{grid-template-columns:1fr}.product{padding:17px}.bigprice{font-size:25px}.float{padding:9px 11px}.f1{right:-5px}.f2{left:-5px}}
+
+/* بخش‌های افزوده‌شده: فروش TON */
+.extra-grid{display:grid;grid-template-columns:1fr;gap:16px;margin:24px auto 0;max-width:760px}
+.extra-panel{background:linear-gradient(145deg,#151f30,#0e1522);border:1px solid var(--line);border-radius:21px;padding:22px}
+.extra-panel h2{font-size:20px;margin:0 0 7px}
+.extra-panel .lead{color:var(--muted);font-size:12px;line-height:1.9;margin:0 0 16px}
+.extra-panel .chart{height:145px}
+.wallet-address{direction:ltr;text-align:left;word-break:break-all;background:#090f1a;border:1px solid var(--line);padding:10px;border-radius:10px;font-size:10px;color:#cbd5e4}
+.warning-note{border:1px solid #ffb45a55;background:#ffb45a10;color:#ffd49b;padding:11px 13px;border-radius:12px;font-size:11px;line-height:1.9;margin-top:12px}
+@media(max-width:780px){.extra-grid{grid-template-columns:1fr}.extra-panel{padding:17px}}
+
+
+
+/* --- SPIDER MAN: subtle site-wide motion polish --- */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  opacity:.34;
+  background:
+    radial-gradient(circle at 18% 42%,#ff52681c 0,transparent 23%),
+    radial-gradient(circle at 82% 68%,#56e0ee17 0,transparent 25%);
+  animation:ambientShift 16s ease-in-out infinite alternate;
+}
+@keyframes ambientShift{
+  from{transform:translate3d(-1.5%, -1%, 0) scale(1)}
+  to{transform:translate3d(1.5%, 1%, 0) scale(1.08)}
+}
+.brand-mark{
+  animation:markBreath 3.6s ease-in-out infinite;
+  transition:transform .3s ease,filter .3s ease;
+}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.08);filter:brightness(1.18)}
+@keyframes markBreath{
+  0%,100%{box-shadow:0 8px 26px #ff526833,0 0 0 0 #ff526800}
+  50%{box-shadow:0 8px 32px #ff526866,0 0 0 7px #ff52680d}
+}
+.links button,.menu,.btn,.card,.product,.gift,.premium,.extra-panel,.float{
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,background-color .28s ease,filter .28s ease;
+}
+.btn{position:relative;overflow:hidden}
+.btn::after{
+  content:"";
+  position:absolute;
+  top:-80%;bottom:-80%;left:-45%;
+  width:28%;
+  transform:rotate(24deg);
+  background:linear-gradient(90deg,transparent,#ffffff70,transparent);
+  transition:left .65s ease;
+  pointer-events:none;
+}
+.btn:hover::after{left:125%}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 13px 32px #56e0ee30}
+.btn.red:hover{box-shadow:0 13px 32px #ff52683b}
+.links button:hover{transform:translateY(-2px)}
+.card:hover,.product:hover,.gift:hover,.premium:hover,.extra-panel:hover{
+  transform:translateY(-5px);
+  border-color:#56e0ee55;
+  box-shadow:0 16px 38px #00000035,0 0 24px #56e0ee0c;
+}
+.float{animation:floatBob 5s ease-in-out infinite}
+.float.f2{animation-delay:-2.5s}
+@keyframes floatBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.pulse{animation:statusPulse 2s ease-in-out infinite}
+@keyframes statusPulse{0%,100%{box-shadow:0 0 7px var(--green)}50%{box-shadow:0 0 16px 4px #40d7a055}}
+.heading{position:relative}
+.heading::after{
+  content:"";
+  display:block;
+  width:58px;height:2px;
+  margin:10px auto 0;
+  border-radius:5px;
+  background:linear-gradient(90deg,var(--cyan),var(--red));
+  box-shadow:0 0 12px #56e0ee55;
+  transform-origin:center;
+  animation:headingLine 3s ease-in-out infinite alternate;
+}
+@keyframes headingLine{from{transform:scaleX(.65);opacity:.65}to{transform:scaleX(1.25);opacity:1}}
+.page.active .hero-copy>*,
+.page.active .store-head>*,
+.page.active .section>*{
+  animation:contentRise .65s both;
+}
+.page.active .hero-copy>*:nth-child(2){animation-delay:.08s}
+.page.active .hero-copy>*:nth-child(3){animation-delay:.16s}
+.page.active .hero-copy>*:nth-child(4){animation-delay:.24s}
+@keyframes contentRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.product:focus-within,.gift:focus-within,.premium:focus-within,
+a,button{-webkit-tap-highlight-color:transparent}
+@media(hover:none){
+  .card:hover,.product:hover,.gift:hover,.premium:hover,.extra-panel:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="brand" href="#" onclick="showPage('home');return false"><span class="brand-mark">🕷</span><span>SPIDER MAN</span></a>
-  <nav class="links" id="navLinks"><button class="active" data-page="home">صفحه اصلی</button><button data-page="shop">فروشگاه</button></nav>
+  <nav class="links" id="navLinks"><button class="active" data-page="home">صفحه اصلی</button><button data-page="shop">فروشگاه</button><button data-page="sellTon">فروش TON</button></nav>
   <button class="btn red" onclick="showPage('shop')">ورود به شاپ ←</button>
   <button class="menu" id="menuBtn" aria-label="منو">☰</button>
 </div></header>
@@ -35,7 +177,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
       <span class="eyebrow"><i class="pulse"></i> فروشگاه تخصصی خدمات تلگرام</span>
       <h1>به دنیای <em>SPIDER MAN</em><br>خوش اومدی!</h1>
       <p>خرید تلگرام پرمیوم، استارز، گیفت‌های استارزی و ارز TON در یک محیط ساده و سریع. قیمت‌ها به تومان محاسبه می‌شوند و نرخ ارز دیجیتال به‌صورت خودکار به‌روزرسانی می‌شود.</p>
-      <div class="actions"><button class="btn red" onclick="showPage('shop')">مشاهده محصولات</button><a class="btn ghost" href="https://t.me/SAPSOD" target="_blank" rel="noopener">عضویت در کانال تلگرام</a></div>
+      <div class="actions"><button class="btn red" onclick="showPage('shop')">مشاهده محصولات</button><button class="btn ghost" type="button" onclick="showPage('sellTon')">فروش تون</button></div>
       <div class="contacts"><div class="contact"><strong>پشتیبانی Spider man</strong> <span style="color:var(--muted)">| هر دو آیدی متعلق به فروشگاه</span><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><a href="https://t.me/izorr" target="_blank" rel="noopener">@izorr</a><a href="https://t.me/dwmao" target="_blank" rel="noopener">@dwmao</a></div></div></div>
     </div>
     <div class="hero-art"><div class="orbit"></div><div class="orbit two"></div><div class="spider-orb">🕷</div><div class="float f1"><b>Telegram Stars ⭐</b><small>استارز و گیفت</small></div><div class="float f2"><b>TON / GRAM ◈</b><small>قیمت لحظه‌ای بازار</small></div></div>
@@ -48,6 +190,36 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
       <article class="card"><div class="ico">◈</div><h3>ارز TON</h3><p>مشاهده نمودار قیمت ۲۴ ساعته، تبدیل ارزش دلاری به تومان و محاسبه قیمت فروش با سود فروشگاه.</p></article>
     </div>
     <div class="trust"><div><b>✓</b>محاسبه قیمت به تومان</div><div><b>↻</b>به‌روزرسانی نرخ بازار</div><div><b>⚡</b>ارتباط مستقیم با پشتیبانی</div></div>
+</div>
+</section>
+
+
+<section class="page" id="sellTon">
+  <div class="wrap store-head">
+    <span class="eyebrow"><i class="pulse"></i> بخش مستقل فروش TON</span>
+    <h1>فروش TON به ما</h1>
+    <p>نرخ نمایشی بازار و محاسبه مبلغ فروش در یک صفحه جداگانه.</p>
+  </div>
+  <div class="wrap section" style="padding-top:0">
+    <div class="extra-grid" style="max-width:820px;margin:0 auto">
+      <article class="extra-panel" id="sellTonPanel">
+        <span class="eyebrow"><i class="pulse"></i> فروش سریع و مستقیم</span>
+        <h2 style="margin-top:13px">فروش TON به ما</h2>
+        <p class="lead">نرخ نمایشی بازار GRAM/IRT نوبیتکس که در این نسخه به‌عنوان مبنای TON استفاده شده؛ بدون سود فروشگاه. پیش از معامله نرخ را بررسی کن.</p>
+        <div class="sub">نرخ هر TON</div>
+        <div class="bigprice" id="sellTonRate">در حال دریافت…</div>
+        <div class="status"><i class="pulse"></i><span id="sellTonStatus">در انتظار دریافت نرخ بازار</span></div>
+        <div class="chart-tools"><span>نمودار کندلی ۲۴ ساعت اخیر · منبع داده: نوبیتکس GRAM/IRT</span></div>
+        <div class="chart"><canvas id="sellTonChart" aria-label="نمودار کندلی نرخ TON" role="img"></canvas></div>
+        <div class="fieldrow"><input id="sellTonQty" type="number" min="0.01" step="0.01" placeholder="مقدار TON برای فروش" value="1"><button class="btn" type="button" onclick="calculateSellTon()">محاسبه</button></div>
+        <div class="result"><span class="sub">مبلغ تقریبی دریافتی</span><strong id="sellTonTotal">— تومان</strong></div>
+        <div class="wallet-address" style="margin-top:12px">UQDQG-rUGwVznDM4vQkOiyO-wd5pHC6lQtQK8cOGhckQgdRe</div>
+        <div class="warning-note"><b>مهم:</b> در قسمت Comment / Memo کیف پول Tonkeeper هیچ متنی وارد نکن؛ این قسمت باید کاملاً خالی باشد. قبل از ارسال، آدرس مقصد و مقدار TON را خودت بررسی کن.</div>
+        <button class="btn widebtn" type="button" onclick="startTonSale()">رفتن به Tonkeeper و انتقال TON</button>
+        <button class="btn ghost widebtn" id="tonSaleConfirm" type="button" style="display:none" onclick="confirmTonSale()">برگشتم؛ انتقال را انجام دادم</button>
+        <p class="comment-help">پس از انتقال به سایت برگرد و دکمه تأیید را بزن. سپس پیام آماده برای پشتیبانی باز می‌شود. پرداخت تا زمان بررسی تراکنش توسط پشتیبانی قطعی محسوب نمی‌شود.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -135,7 +307,7 @@ function toman(v){return tomanFmt.format(Math.round(v))+' تومان'}
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
  document.querySelectorAll('.links button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- document.getElementById('navLinks').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
+ document.getElementById('navLinks').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(id==='sellTon'){requestAnimationFrame(()=>drawChart(candles,'sellTonChart'));}
 }
 document.querySelectorAll('.links button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
@@ -164,13 +336,16 @@ function calculateStars(){
 function updatePrices(){
  if(tonToman){
   document.getElementById('tonMarketToman').textContent='قیمت بازار: '+toman(tonToman)+' · بدون سود فروشگاه';
+   const sellRate=document.getElementById('sellTonRate');if(sellRate)sellRate.textContent=toman(tonToman);
+   const sellStatus=document.getElementById('sellTonStatus');if(sellStatus)sellStatus.textContent='نرخ بازار به‌روز شد · بدون سود و کارمزد سایت';
+   calculateSellTon();
   if(tonUsd)document.getElementById('tonUsd').textContent=usdFmt.format(tonUsd)+' USD';
   document.getElementById('starBase').textContent=starBaseToman(1)===null?'—':toman(starBaseToman(1))+' / هر استار';
   calculateTon();calculateStars();updateGiftPrices();
  }
 }
-function drawChart(data){
- const c=document.getElementById('tonChart');if(!c)return;
+function drawChart(data,canvasId='tonChart'){
+ const c=document.getElementById(canvasId);if(!c)return;
  const ctx=c.getContext('2d'),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;
  const w=Math.max(1,r.width),h=Math.max(1,r.height);c.width=Math.round(w*d);c.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
  if(!data||data.length<2){ctx.fillStyle='#9aa8bc';ctx.font='12px sans-serif';ctx.fillText('در حال دریافت کندل‌های بازار…',12,h/2);return}
@@ -232,7 +407,7 @@ async function getCandles(){
  const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('Nobitex candle API '+r.status);
  const j=await r.json();if(j.s!=='ok'||!j.t?.length)throw Error('Candle history unavailable');
  candles=j.t.map((time,i)=>({time,open:Number(j.o[i])/10,high:Number(j.h[i])/10,low:Number(j.l[i])/10,close:Number(j.c[i])/10})).filter(x=>[x.open,x.high,x.low,x.close].every(Number.isFinite));
- drawChart(candles);
+ drawChart(candles);drawChart(candles,'sellTonChart');
 }
 let marketBusy=false,candleBusy=false;
 async function refreshMarket(){
@@ -247,6 +422,37 @@ async function refreshCandles(){
  catch(e){drawChart(candles)}
  finally{candleBusy=false}
 }
+
+const SALE_WALLET='UQDQG-rUGwVznDM4vQkOiyO-wd5pHC6lQtQK8cOGhckQgdRe';
+let pendingTonSale=null;
+
+function calculateSellTon(){
+ const q=Number(document.getElementById('sellTonQty')?.value||0);
+ const total=document.getElementById('sellTonTotal');
+ if(!total)return;
+ total.textContent=(tonToman&&Number.isFinite(q)&&q>0)?toman(q*tonToman):'— تومان';
+}
+function startTonSale(){
+ const q=Number(document.getElementById('sellTonQty').value);
+ if(!tonToman||!Number.isFinite(q)||q<=0){toast('مقدار TON معتبر وارد کن و منتظر دریافت نرخ بازار بمان.');return}
+ if(q<0.01){toast('حداقل مقدار این فرم ۰٫۰۱ TON است.');return}
+ const nano=Math.round(q*1e9);
+ pendingTonSale={qty:q,rate:tonToman,total:q*tonToman,createdAt:Date.now()};
+ const url='https://app.tonkeeper.com/transfer/'+SALE_WALLET+'?amount='+nano;
+ document.getElementById('tonSaleConfirm').style.display='block';
+ window.open(url,'_blank','noopener');
+ toast('Tonkeeper باز شد؛ آدرس و مقدار را بررسی کن و Memo را خالی بگذار.');
+}
+function confirmTonSale(){
+ if(!pendingTonSale){toast('ابتدا مقدار TON را وارد کن و انتقال را شروع کن.');return}
+ const x=pendingTonSale;
+ const msg='سلام، برای فروش TON از سایت Spider man انتقال را انجام داده‌ام.\\nمقدار: '+x.qty+' TON\\nنرخ نمایشی: '+toman(x.rate)+' برای هر TON\\nمبلغ محاسباتی: '+toman(x.total)+'\\nآدرس مقصد: '+SALE_WALLET+'\\nلطفاً تراکنش را بررسی کنید. شناسه تراکنش را در صورت نیاز ارسال می‌کنم.';
+ window.open('https://t.me/izorr?text='+encodeURIComponent(msg),'_blank','noopener');
+ toast('پیام آماده شد؛ پس از باز شدن تلگرام آن را بررسی و ارسال کن.');
+}
+document.getElementById('sellTonQty')?.addEventListener('input',calculateSellTon);
+
+
 function sendOrder(item){
  const message=encodeURIComponent('سلام، برای '+item+' از فروشگاه Spider man درخواست ثبت سفارش دارم.');
  const choice=confirm('برای پیام به پشتیبانی اول (@izorr) گزینه OK را بزن؛ برای پشتیبانی دوم (@dwmao) گزینه Cancel را انتخاب کن.');
@@ -254,8 +460,8 @@ function sendOrder(item){
 }
 document.getElementById('tonQty').addEventListener('input',calculateTon);
 document.getElementById('starQty').addEventListener('input',calculateStars);
-window.addEventListener('resize',()=>drawChart(candles));
-renderGifts();updateZoomLabel();drawChart(candles);refreshMarket();refreshCandles();
+window.addEventListener('resize',()=>{drawChart(candles);drawChart(candles,'sellTonChart')});
+renderGifts();updateZoomLabel();drawChart(candles);drawChart(candles,'sellTonChart');refreshMarket();refreshCandles();
 setInterval(refreshMarket,CONFIG.refreshMs);setInterval(refreshCandles,CONFIG.candleRefreshMs);
 </script>
 </body>
