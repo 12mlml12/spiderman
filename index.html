@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b13">
+<title>Spider man | فروشگاه خدمات تلگرام</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{--bg:#080b13;--panel:#111827;--panel2:#151f30;--line:#ffffff14;--muted:#9aa8bc;--white:#f6f8fc;--cyan:#56e0ee;--blue:#698cff;--red:#ff5268;--green:#40d7a0;--gold:#ffc86b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#153b4b66,transparent 34%),radial-gradient(ellipse at 8% 25%,#391b3b55,transparent 30%),var(--bg);color:var(--white);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}button,input{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:30;background:#080b13dc;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px}.brand>span:last-child{font-family:'Orbitron',sans-serif;font-weight:900;letter-spacing:1.5px;text-shadow:0 0 18px #ff526855}.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(140deg,#ff5268,#8e2444 55%,#293f83);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 26px #ff526833}.links{display:flex;gap:7px}.links button,.menu{background:none;border:0;color:var(--muted);padding:10px 16px;border-radius:12px;cursor:pointer}.links button.active,.links button:hover{background:#ffffff10;color:white}.btn{border:0;border-radius:13px;padding:12px 19px;font-weight:800;cursor:pointer;background:linear-gradient(110deg,var(--cyan),#8aa4ff);color:#06121b;box-shadow:0 8px 25px #56e0ee20}.btn.red{background:linear-gradient(110deg,#ff5268,#ff9a76);color:#21070c}.btn.ghost{background:#ffffff08;color:white;border:1px solid var(--line);box-shadow:none}.menu{display:none;font-size:22px}
+.page{display:none;animation:fade .3s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{padding:82px 0 58px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #56e0ee40;background:#56e0ee0d;color:var(--cyan);padding:7px 13px;border-radius:30px;font-size:12px}.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(37px,5vw,62px);line-height:1.35;letter-spacing:-1.5px;margin:20px 0 14px;font-weight:900}h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,#ff6478,#ffb08a,var(--cyan));background-clip:text;-webkit-background-clip:text}.hero p{color:var(--muted);line-height:2.15;font-size:15px;max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-art{height:350px;position:relative;display:grid;place-items:center}.spider-orb{width:250px;height:250px;border-radius:50%;display:grid;place-items:center;font-size:100px;background:radial-gradient(circle at 34% 25%,#ffb2ba,#e72d53 40%,#3b183a 75%);box-shadow:0 0 90px #e72d5350,inset -20px -20px 40px #170d2d}.orbit{position:absolute;width:360px;height:125px;border:1px solid #56e0ee66;border-radius:50%;transform:rotate(-28deg)}.orbit.two{width:390px;height:155px;transform:rotate(38deg);border-color:#ff647866}.float{position:absolute;background:#121e30eF;border:1px solid #ffffff20;padding:12px 16px;border-radius:15px;backdrop-filter:blur(10px);box-shadow:0 12px 30px #0005}.float b{display:block;font-size:16px}.float small{color:var(--muted)}.f1{top:27px;right:0}.f2{bottom:24px;left:0}
+.section{padding:45px 0 65px}.heading{text-align:center;margin-bottom:28px}.heading h2{font-size:29px;margin:0 0 8px}.heading p{color:var(--muted);margin:0;font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card,.product{background:linear-gradient(145deg,#151f30,#0e1522);border:1px solid var(--line);border-radius:21px;padding:23px}.ico{width:49px;height:49px;border-radius:15px;display:grid;place-items:center;background:#56e0ee14;color:var(--cyan);font-size:23px;margin-bottom:15px}.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.95}.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.trust div{border:1px solid var(--line);background:#ffffff05;border-radius:15px;padding:15px;color:#cbd5e4;font-size:12px}.trust b{color:var(--green);margin-left:8px}
+.store-head{padding:48px 0 25px}.store-head h1{font-size:39px;margin:15px 0 7px}.store-head p{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;padding-bottom:65px}.product.wide{grid-column:1/-1}.product-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}.prod-name{display:flex;align-items:center;gap:12px}.prod-name .ico{margin:0}.prod-name h2{font-size:18px;margin:0}.prod-name small{color:var(--muted);font-size:11px}.pill{border:1px solid #40d7a044;color:var(--green);background:#40d7a011;border-radius:20px;padding:6px 10px;font-size:10px;white-space:nowrap}.sub{font-size:12px;color:var(--muted)}.bigprice{font-size:29px;font-weight:900;direction:ltr;text-align:right;margin:5px 0}.bigprice small{font-size:12px;color:var(--muted);font-weight:400}.status{font-size:11px;color:var(--green);display:flex;align-items:center;gap:7px}.chart-tools{display:flex;align-items:center;justify-content:flex-start;gap:7px;margin-top:13px}.chart-tools button{background:#ffffff0a;color:#dce7f5;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer}.chart-tools button:hover{border-color:var(--cyan);color:var(--cyan)}.chart-tools span{font-size:10px;color:var(--muted);margin-right:auto}.chart{height:155px;max-width:100%;background:#090f1a;border:1px solid var(--line);border-radius:14px;margin-top:8px;padding:7px;overflow:hidden}.chart canvas{width:100%;height:100%;display:block}.chart-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:8px;gap:10px}.fieldrow{display:flex;gap:9px;margin-top:16px}.fieldrow input{min-width:0;width:100%;background:#090f1a;color:white;border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}.fieldrow input:focus{border-color:var(--cyan)}.result{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#56e0ee0c;border:1px solid #56e0ee30;border-radius:13px;padding:14px;margin-top:13px}.result strong{color:var(--cyan);font-size:19px}.note{font-size:10px;color:var(--muted);line-height:1.9;margin:12px 0 0}.widebtn{width:100%;margin-top:15px}.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.gift{border:1px solid var(--line);background:#ffffff05;border-radius:15px;padding:15px}.gift-animation{width:76px;height:76px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;overflow:hidden}.gift-animation tgs-player{width:76px;height:76px;display:block}.gift-animation img{width:72px;height:72px;object-fit:contain}.gift b{display:block;margin:6px 0 2px}.gift small{color:var(--muted);font-size:11px}.gift .giftprice{color:var(--cyan);font-weight:800;font-size:14px;margin-top:8px}.gift button{width:100%;margin-top:10px;border:1px solid #56e0ee44;background:#56e0ee10;color:var(--cyan);padding:8px;border-radius:9px;cursor:pointer}.premium-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.premium{padding:16px;border:1px solid var(--line);border-radius:14px;background:#ffffff05}.premium b{display:block}.premium span{font-size:11px;color:var(--muted)}.premium button{display:block;width:100%;margin-top:12px;background:#56e0ee12;color:var(--cyan);border:1px solid #56e0ee44;border-radius:9px;padding:9px;cursor:pointer}.premium.unavailable{opacity:.55;border-style:dashed}.premium.unavailable button{background:#ffffff08;color:#9aa8bc;border-color:#ffffff20;cursor:not-allowed}.premium .availability{display:block;margin-top:5px;color:var(--green);font-size:10px}.premium.unavailable .availability{color:#ff8292}
+.contacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.contact{border:1px solid var(--line);background:#ffffff08;padding:10px 14px;border-radius:12px;font-size:12px;color:#dce7f5}.contact:hover{border-color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.toast{position:fixed;z-index:60;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#17253a;border:1px solid #ffffff25;border-radius:12px;padding:12px 17px;transition:.25s;max-width:90%;font-size:12px}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:780px){.hero{grid-template-columns:1fr;text-align:center;padding:53px 0 30px}.hero p{margin:auto}.actions{justify-content:center}.hero-art{height:290px}.spider-orb{width:205px;height:205px;font-size:80px}.orbit{width:300px}.orbit.two{width:330px}.cards,.trust{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.product.wide{grid-column:auto}.links{display:none;position:absolute;top:76px;right:4%;left:4%;background:#111827;border:1px solid var(--line);border-radius:14px;padding:10px;flex-direction:column}.links.open{display:flex}.menu{display:block}.nav>.btn{display:none}.store-head h1{font-size:31px}.gift-grid,.premium-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.gift-grid,.premium-grid{grid-template-columns:1fr}.product{padding:17px}.bigprice{font-size:25px}.float{padding:9px 11px}.f1{right:-5px}.f2{left:-5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#" onclick="showPage('home');return false"><span class="brand-mark">🕷</span><span>SPIDER MAN</span></a>
+  <nav class="links" id="navLinks"><button class="active" data-page="home">صفحه اصلی</button><button data-page="shop">فروشگاه</button></nav>
+  <button class="btn red" onclick="showPage('shop')">ورود به شاپ ←</button>
+  <button class="menu" id="menuBtn" aria-label="منو">☰</button>
+</div></header>
+
+<main>
+<section class="page active" id="home">
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow"><i class="pulse"></i> فروشگاه تخصصی خدمات تلگرام</span>
+      <h1>به دنیای <em>SPIDER MAN</em><br>خوش اومدی!</h1>
+      <p>خرید تلگرام پرمیوم، استارز، گیفت‌های استارزی و ارز TON در یک محیط ساده و سریع. قیمت‌ها به تومان محاسبه می‌شوند و نرخ ارز دیجیتال به‌صورت خودکار به‌روزرسانی می‌شود.</p>
+      <div class="actions"><button class="btn red" onclick="showPage('shop')">مشاهده محصولات</button><a class="btn ghost" href="https://t.me/SAPSOD" target="_blank" rel="noopener">عضویت در کانال تلگرام</a></div>
+      <div class="contacts"><div class="contact"><strong>پشتیبانی Spider man</strong> <span style="color:var(--muted)">| هر دو آیدی متعلق به فروشگاه</span><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><a href="https://t.me/izorr" target="_blank" rel="noopener">@izorr</a><a href="https://t.me/dwmao" target="_blank" rel="noopener">@dwmao</a></div></div></div>
+    </div>
+    <div class="hero-art"><div class="orbit"></div><div class="orbit two"></div><div class="spider-orb">🕷</div><div class="float f1"><b>Telegram Stars ⭐</b><small>استارز و گیفت</small></div><div class="float f2"><b>TON / GRAM ◈</b><small>قیمت لحظه‌ای بازار</small></div></div>
+  </div>
+  <div class="wrap section">
+    <div class="heading"><h2>خدمات Spider man</h2><p>محصولات پرطرفدار تلگرام، یک‌جا در دسترس تو</p></div>
+    <div class="cards">
+      <article class="card"><div class="ico">✦</div><h3>تلگرام پرمیوم</h3><p>پلن‌های اشتراک تلگرام پرمیوم را انتخاب کن و برای ثبت سفارش به پشتیبانی پیام بده.</p></article>
+      <article class="card"><div class="ico">⭐</div><h3>استارز و گیفت</h3><p>خرید استارز با حداقل ۵۰ عدد و تهیه گیفت‌های استارزی با محاسبه قیمت بر اساس تعداد ستاره.</p></article>
+      <article class="card"><div class="ico">◈</div><h3>ارز TON</h3><p>مشاهده نمودار قیمت ۲۴ ساعته، تبدیل ارزش دلاری به تومان و محاسبه قیمت فروش با سود فروشگاه.</p></article>
+    </div>
+    <div class="trust"><div><b>✓</b>محاسبه قیمت به تومان</div><div><b>↻</b>به‌روزرسانی نرخ بازار</div><div><b>⚡</b>ارتباط مستقیم با پشتیبانی</div></div>
+  </div>
+</section>
+
+<section class="page" id="shop">
+  <div class="wrap store-head"><span class="eyebrow"><i class="pulse"></i> فروشگاه رسمی Spider man</span><h1>محصول موردنظرت رو انتخاب کن</h1><p>قیمت‌ها به تومان هستند. نرخ TON مستقیماً از بازار تومانی صرافی نوبیتکس دریافت و خودکار به‌روزرسانی می‌شود.</p></div>
+  <div class="wrap grid">
+    <article class="product">
+      <div class="product-head"><div class="prod-name"><div class="ico">◈</div><div><h2>خرید و فروش TON / GRAM</h2><small>نمودار و نرخ بازار</small></div></div><span class="pill">LIVE</span></div>
+      <div class="sub">قیمت لحظه‌ای بازار نوبیتکس (GRAM معادل ۱:۱ TON)</div>
+      <div class="bigprice" id="tonUsd">در حال دریافت…</div>
+      <div class="sub" id="tonMarketToman">معادل تومانی بازار: —</div>
+      <div class="status" style="margin-top:8px"><i class="pulse"></i><span id="marketStatus">در حال دریافت اطلاعات بازار…</span></div>
+      <div class="chart-tools" aria-label="کنترل بزرگ‌نمایی نمودار"><button type="button" onclick="zoomChart(1.35)" aria-label="بزرگ‌نمایی نمودار">＋ زوم</button><button type="button" onclick="zoomChart(1/1.35)" aria-label="کوچک‌نمایی نمودار">－ زوم</button><button type="button" onclick="resetChartZoom()">نمایش کامل</button><span id="zoomLabel">۲۴ ساعت</span></div>
+      <div class="chart"><canvas id="tonChart" aria-label="نمودار کندل توخالی قیمت در بازه قابل زوم" role="img"></canvas></div>
+      <div class="chart-meta"><span>کندل‌های یک‌ساعته · برای بزرگ‌نمایی از دکمه‌ها استفاده کن</span><span id="updatedAt">منبع: نوبیتکس</span></div>
+      <div class="fieldrow"><input id="tonQty" type="number" min="0.0001" step="0.01" value="1" placeholder="مقدار TON"><button class="btn" onclick="calculateTon()">محاسبه</button></div>
+      <div class="result"><span class="sub">قیمت فروش با ۲۰,۰۰۰ تومان سود روی هر TON</span><strong id="tonTotal">— تومان</strong></div>
+      <p class="note">مبنای قیمت، میانگین بهترین سفارش خرید و فروش بازار GRAM/IRT نوبیتکس (معادل ۱:۱ تون طبق تبدیل نوبیتکس) است؛ نرخ خام ریالی به تومان تبدیل می‌شود و ۲۰,۰۰۰ تومان سود فروشگاه به هر TON اضافه می‌شود. نرخ بازار تقریباً هر ۵ ثانیه بررسی می‌شود.</p>
+      <button class="btn widebtn" onclick="sendOrder('خرید یا فروش TON')">ثبت سفارش TON</button>
+    </article>
+
+    <article class="product">
+      <div class="product-head"><div class="prod-name"><div class="ico">⭐</div><div><h2>خرید تلگرام استارز</h2><small>حداقل خرید: ۵۰ عدد</small></div></div><span class="pill">50 STAR MIN</span></div>
+      <div class="sub">نرخ هر استار محاسبه‌شده از قیمت لحظه‌ای TON</div>
+      <div class="bigprice" id="starBase">در حال محاسبه…</div>
+      <div class="sub">قیمت فروش شامل ۲۰,۰۰۰ تومان سود به ازای هر بسته ۵۰تایی است.</div>
+      <div class="fieldrow"><input id="starQty" type="number" min="50" step="1" value="50" placeholder="تعداد استارز"><button class="btn" onclick="calculateStars()">محاسبه</button></div>
+      <div class="result"><span class="sub">مبلغ قابل پرداخت</span><strong id="starTotal">— تومان</strong></div>
+      <p class="note">قیمت پایه هر استار با نسبت ارزش دلاری TON در بازار و نرخ مرجع ۰٫۰۱۵ دلار برای هر استار محاسبه می‌شود؛ بنابراین با تغییر نرخ TON، قیمت استارز و گیفت‌ها هم خودکار تغییر می‌کند. سود فروشگاه برای هر ۵۰ استار یا بخشی از آن ۲۰,۰۰۰ تومان است.</p>
+      <button class="btn widebtn" onclick="sendOrder('خرید تلگرام استارز')">ثبت سفارش استارز</button>
+    </article>
+
+    <article class="product wide">
+      <div class="product-head"><div class="prod-name"><div class="ico">🎁</div><div><h2>فروش گیفت‌های استارزی تلگرام</h2><small>قیمت بر اساس تعداد استارز هر گیفت + سود فروشگاه</small></div></div><span class="pill">TELEGRAM GIFTS</span></div>
+      <div class="gift-grid" id="giftGrid"></div>
+      <p class="note">قیمت هر گیفت با نرخ استارز محاسبه می‌شود. نام و تعداد ستاره گیفت‌ها در آرایه GIFTS در کد قابل ویرایش است؛ موجودی و قیمت نهایی را پیش از ثبت سفارش با پشتیبانی هماهنگ کن.</p>
+    </article>
+
+    <article class="product wide">
+      <div class="product-head"><div class="prod-name"><div class="ico">✦</div><div><h2>تلگرام پرمیوم</h2><small>درخواست خرید اشتراک</small></div></div><span class="pill">PREMIUM</span></div>
+      <div class="premium-grid">
+        <div class="premium unavailable"><b>پرمیوم ۱ ماهه</b><span>فعلاً قابل سفارش نیست</span><span class="availability">ناموجود</span><button type="button" disabled>ناموجود</button></div>
+        <div class="premium"><b>پرمیوم ۳ ماهه</b><span>ارسال به‌صورت گیفت</span><span class="availability">قابل سفارش</span><button onclick="sendOrder('تلگرام پرمیوم ۳ ماهه به‌صورت گیفت')">سفارش گیفت</button></div>
+        <div class="premium"><b>پرمیوم ۶ ماهه</b><span>ارسال به‌صورت گیفت</span><span class="availability">قابل سفارش</span><button onclick="sendOrder('تلگرام پرمیوم ۶ ماهه به‌صورت گیفت')">سفارش گیفت</button></div>
+        <div class="premium"><b>پرمیوم ۱۲ ماهه</b><span>ارسال به‌صورت گیفت</span><span class="availability">قابل سفارش</span><button onclick="sendOrder('تلگرام پرمیوم ۱۲ ماهه به‌صورت گیفت')">سفارش گیفت</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Spider man — تمامی حقوق محفوظ است.</span><a href="https://t.me/SAPSOD" target="_blank" rel="noopener">کانال تلگرام: @SAPSOD</a></div></footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/tgs-player.js"></script>
+<script>
+/* ================= تنظیمات اصلی فروشگاه =================
+   منبع نرخ: بازارهای عمومی GRAM/IRT و USDT/IRT نوبیتکس؛ GRAM جایگزین ۱:۱ بازار TON شده است
+   سود TON: ۲۰,۰۰۰ تومان برای هر TON
+   سود استارز/گیفت: ۲۰,۰۰۰ تومان به ازای هر بسته ۵۰ ستاره
+*/
+const CONFIG = {
+  supportLinks: ["https://t.me/izorr", "https://t.me/dwmao"],
+  channel: "https://t.me/SAPSOD",
+  tonProfitTomanPerCoin: 20000,
+  starProfitTomanPer50: 20000,
+  starUsdRate: 0.015,
+  refreshMs: 5000,
+  candleRefreshMs: 60000
+};
+
+const GIFT_CDN = "https://denzyve.github.io/cdn-telegram-gifts/assets";
+const GIFTS = [
+  {name:"Teddy Bear",fa:"تدی",stars:15,id:"5170233102089322756"},
+  {name:"Rose",fa:"رز",stars:25,id:"5168103777563050263"},
+  {name:"Gift Box",fa:"جعبه هدیه",stars:25,id:"5170250947678437525"},
+  {name:"Cake",fa:"کیک",stars:50,id:"5170144170496491616"},
+  {name:"Diamond",fa:"الماس",stars:100,id:"5170521118301225164"},
+  {name:"Trophy",fa:"جام",stars:1000,id:"5168043875654172773"}
+];
+let tonToman=null,usdtToman=null,tonUsd=null,starTonRate=null,candles=[],lastMarketUpdate=0;
+let chartZoom=1, chartEndOffset=0;
+const tomanFmt=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0});
+const usdFmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:4});
+function toman(v){return tomanFmt.format(Math.round(v))+' تومان'}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.links button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.getElementById('navLinks').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.links button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');clearTimeout(window._toast);window._toast=setTimeout(()=>el.classList.remove('show'),3000)}
+function profitForStars(stars){return Math.ceil(stars/50)*CONFIG.starProfitTomanPer50}
+// ارزش هر استار از نرخ روز TON و نسبت دلاری TON محاسبه می‌شود.
+function starBaseToman(stars){if(!tonToman||!starTonRate)return null;return stars*tonToman*starTonRate}
+function renderGifts(){
+ const root=document.getElementById('giftGrid');
+ root.innerHTML=GIFTS.map((g,i)=>`<div class="gift"><div class="gift-animation"><tgs-player autoplay loop mode="normal" src="${GIFT_CDN}/tgs/gift_${g.id}.tgs" style="width:76px;height:76px"></tgs-player></div><b>${g.fa} · ${g.name}</b><small>${g.stars} ستاره</small><div class="giftprice" id="giftPrice${i}">در حال محاسبه…</div><button onclick="sendOrder('گیفت ${g.fa} (${g.stars} استارز)')">سفارش این گیفت</button></div>`).join('');
+ updateGiftPrices();
+}
+function updateGiftPrices(){
+ GIFTS.forEach((g,i)=>{const el=document.getElementById('giftPrice'+i);if(el){const base=starBaseToman(g.stars);el.textContent=base===null?'نرخ در دسترس نیست':toman(base+profitForStars(g.stars));}});
+}
+function calculateTon(){
+ const q=Number(document.getElementById('tonQty').value),el=document.getElementById('tonTotal');
+ if(!tonToman||!Number.isFinite(q)||q<=0){el.textContent='— تومان';return}
+ el.textContent=toman(q*(tonToman+CONFIG.tonProfitTomanPerCoin));
+}
+function calculateStars(){
+ const q=Number(document.getElementById('starQty').value),el=document.getElementById('starTotal');
+ if(!Number.isFinite(q)||q<50){toast('حداقل خرید ۵۰ استارز است.');document.getElementById('starQty').value=50;el.textContent='— تومان';return}
+ const base=starBaseToman(q);el.textContent=base===null?'نرخ بازار در دسترس نیست':toman(base+profitForStars(q));
+}
+function updatePrices(){
+ if(tonToman){
+  document.getElementById('tonMarketToman').textContent='قیمت بازار: '+toman(tonToman)+' · بدون سود فروشگاه';
+  if(tonUsd)document.getElementById('tonUsd').textContent=usdFmt.format(tonUsd)+' USD';
+  document.getElementById('starBase').textContent=starBaseToman(1)===null?'—':toman(starBaseToman(1))+' / هر استار';
+  calculateTon();calculateStars();updateGiftPrices();
+ }
+}
+function drawChart(data){
+ const c=document.getElementById('tonChart');if(!c)return;
+ const ctx=c.getContext('2d'),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;
+ const w=Math.max(1,r.width),h=Math.max(1,r.height);c.width=Math.round(w*d);c.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+ if(!data||data.length<2){ctx.fillStyle='#9aa8bc';ctx.font='12px sans-serif';ctx.fillText('در حال دریافت کندل‌های بازار…',12,h/2);return}
+ const visibleCount=Math.max(4,Math.ceil(data.length/chartZoom));
+ const end=Math.max(0,data.length-chartEndOffset),start=Math.max(0,end-visibleCount),view=data.slice(start,end);
+ if(!view.length)return;
+ const lo=Math.min(...view.map(x=>x.low)),hi=Math.max(...view.map(x=>x.high)),span=(hi-lo)||1,pad={t:10,b:10,l:10,r:10};
+ const y=v=>pad.t+(hi-v)/span*(h-pad.t-pad.b);
+ ctx.strokeStyle='#ffffff16';ctx.lineWidth=1;
+ for(let j=0;j<4;j++){const yy=pad.t+j*(h-pad.t-pad.b)/3;ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke()}
+ const slot=(w-pad.l-pad.r)/view.length,bodyW=Math.max(2,Math.min(9,slot*.62));
+ view.forEach((k,i)=>{
+  const x=pad.l+i*slot+slot/2,up=k.close>=k.open,color=up?'#40d7a0':'#ff6478';
+  ctx.strokeStyle=color;ctx.lineWidth=1.25;ctx.beginPath();ctx.moveTo(x,y(k.high));ctx.lineTo(x,y(k.low));ctx.stroke();
+  const top=Math.min(y(k.open),y(k.close)),bottom=Math.max(y(k.open),y(k.close)),bodyH=Math.max(1.5,bottom-top);
+  // کندل توخالی: فقط کادر رنگی رسم می‌شود و داخل آن شفاف می‌ماند.
+  ctx.fillStyle='rgba(0,0,0,0)';ctx.strokeStyle=color;ctx.lineWidth=1.35;ctx.beginPath();ctx.rect(x-bodyW/2,top,bodyW,bodyH);ctx.fill();ctx.stroke();
+ });
+}
+function updateZoomLabel(){
+ const count=Math.max(4,Math.ceil(24/chartZoom));
+ const label=count>=24?'۲۴ ساعت':count+' ساعت';
+ const el=document.getElementById('zoomLabel');if(el)el.textContent=label;
+}
+function zoomChart(factor){
+ const next=Math.max(1,Math.min(6,chartZoom*factor));
+ chartZoom=next;
+ const visible=Math.max(4,Math.ceil(candles.length/chartZoom));
+ chartEndOffset=Math.min(chartEndOffset,Math.max(0,candles.length-visible));
+ updateZoomLabel();drawChart(candles);
+}
+function resetChartZoom(){chartZoom=1;chartEndOffset=0;updateZoomLabel();drawChart(candles)}
+
+async function getLiveMarket(){
+ // یک درخواست عمومی، شامل بازارهای GRAM/IRT و USDT/IRT؛ قیمت‌ها در پاسخ نوبیتکس ریال هستند.
+ const r=await fetch('https://apiv2.nobitex.ir/v3/orderbook/all',{cache:'no-store'});
+ if(!r.ok)throw Error('Nobitex market API '+r.status);
+ const j=await r.json();
+ function mid(pair){
+  const book=j[pair];if(!book) return null;
+  const ask=Number(book.asks?.[0]?.[0]),bid=Number(book.bids?.[0]?.[0]);
+  const last=Number(book.lastTradePrice);
+  const rial=Number.isFinite(ask)&&ask>0&&Number.isFinite(bid)&&bid>0?(ask+bid)/2:(last>0?last:null);
+  return rial?rial/10:null;
+ }
+ const t=mid('GRAMIRT'),u=mid('USDTIRT');
+ if(!t)throw Error('GRAMIRT market unavailable');
+ tonToman=t;if(u)usdtToman=u;
+ tonUsd=(usdtToman&&tonToman)?tonToman/usdtToman:null;
+ // نسبت استار به TON در اولین نرخ زنده کالیبره می‌شود؛ بعد از آن با تغییر TON، قیمت استارز و گیفت هم متناسب تغییر می‌کند.
+ if(starTonRate===null&&tonUsd)starTonRate=CONFIG.starUsdRate/tonUsd;
+ lastMarketUpdate=Date.now();updatePrices();
+ document.getElementById('marketStatus').textContent='اتصال به بازار نوبیتکس · بررسی نرخ هر ۵ ثانیه';
+ document.getElementById('updatedAt').textContent='آخرین بررسی: '+new Date(lastMarketUpdate).toLocaleTimeString('fa-IR');
+}
+async function getCandles(){
+ const to=Math.floor(Date.now()/1000),from=to-24*60*60;
+ const url=`https://apiv2.nobitex.ir/market/udf/history?symbol=GRAMIRT&resolution=60&from=${from}&to=${to}`;
+ const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('Nobitex candle API '+r.status);
+ const j=await r.json();if(j.s!=='ok'||!j.t?.length)throw Error('Candle history unavailable');
+ candles=j.t.map((time,i)=>({time,open:Number(j.o[i])/10,high:Number(j.h[i])/10,low:Number(j.l[i])/10,close:Number(j.c[i])/10})).filter(x=>[x.open,x.high,x.low,x.close].every(Number.isFinite));
+ drawChart(candles);
+}
+let marketBusy=false,candleBusy=false;
+async function refreshMarket(){
+ if(marketBusy)return;marketBusy=true;
+ try{await getLiveMarket()}
+ catch(e){document.getElementById('marketStatus').textContent=tonToman?'اختلال موقت در دریافت نرخ؛ آخرین قیمت معتبر نمایش داده می‌شود.':'دریافت نرخ زنده ناموفق بود؛ اتصال یا دسترسی API را بررسی کن.'}
+ finally{marketBusy=false}
+}
+async function refreshCandles(){
+ if(candleBusy)return;candleBusy=true;
+ try{await getCandles()}
+ catch(e){drawChart(candles)}
+ finally{candleBusy=false}
+}
+function sendOrder(item){
+ const message=encodeURIComponent('سلام، برای '+item+' از فروشگاه Spider man درخواست ثبت سفارش دارم.');
+ const choice=confirm('برای پیام به پشتیبانی اول (@izorr) گزینه OK را بزن؛ برای پشتیبانی دوم (@dwmao) گزینه Cancel را انتخاب کن.');
+ window.open(CONFIG.supportLinks[choice?0:1]+'?text='+message,'_blank','noopener');
+}
+document.getElementById('tonQty').addEventListener('input',calculateTon);
+document.getElementById('starQty').addEventListener('input',calculateStars);
+window.addEventListener('resize',()=>drawChart(candles));
+renderGifts();updateZoomLabel();drawChart(candles);refreshMarket();refreshCandles();
+setInterval(refreshMarket,CONFIG.refreshMs);setInterval(refreshCandles,CONFIG.candleRefreshMs);
+</script>
+</body>
+</html>
