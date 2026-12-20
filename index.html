@@ -168,13 +168,25 @@ a,button{-webkit-tap-highlight-color:transparent}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 
+
+#account .extra-panel{background:linear-gradient(145deg,#151f30,#0e1522);border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0}
+#account .extra-panel h2{margin:0 0 12px;font-size:19px}
+#account .lead{color:var(--muted);font-size:12px;line-height:2}
+#account .buy-form textarea{width:100%;min-height:75px;background:#090f1a;color:white;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit}
+.cart-row,.order-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+.cart-row small,.order-row small{display:block;color:var(--muted);margin-top:4px}
+.cart-row button{border:1px solid #ff526855;background:#ff526812;color:#ff8292;border-radius:8px;padding:6px 9px;cursor:pointer}
+.order-status{border-radius:20px;padding:5px 9px;font-size:10px;background:#ffc86b18;color:var(--gold);white-space:nowrap}
+.order-status.approved{background:#40d7a018;color:var(--green)}.order-status.rejected{background:#ff526818;color:#ff8292}
+@media(max-width:780px){#account .extra-panel{padding:16px}#account .extra-panel[style*="grid-column"]{grid-column:auto!important}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="brand" href="#" onclick="showPage('home');return false"><span class="brand-mark">🕷</span><span>SPIDER MAN</span></a>
   <nav class="links" id="navLinks"><button class="active" data-page="home">صفحه اصلی</button><button data-page="shop">فروشگاه</button><button data-page="sellTon">فروش TON</button></nav>
-  <button class="btn red" onclick="showPage('shop')">ورود به شاپ ←</button>
+  <button class="btn ghost" onclick="showPage('account')">حساب کاربری / سبد <span id="cartCount">۰</span></button><button class="btn red" onclick="showPage('shop')">ورود به شاپ ←</button>
   <button class="menu" id="menuBtn" aria-label="منو">☰</button>
 </div></header>
 
@@ -300,6 +312,20 @@ a,button{-webkit-tap-highlight-color:transparent}
     </article>
   </div>
 </section>
+
+<section class="page" id="account">
+  <div class="wrap store-head"><span class="eyebrow"><i class="pulse"></i> پنل مشتری Spider man</span><h1>حساب کاربری و سفارش‌ها</h1><p>با حساب تلگرام وارد شو تا سفارش‌ها و وضعیت آن‌ها را ببینی.</p></div>
+  <div class="wrap section" style="padding-top:0">
+    <div class="extra-grid" style="max-width:850px;margin:auto">
+      <article class="extra-panel">
+        <div id="loginArea"><h2>ورود با تلگرام</h2><p class="lead">برای اتصال حساب، دکمه زیر را بزن. اگر پنجره ورود نمایش داده نشد، دامنه سایت باید در BotFather برای ربات تنظیم شده باشد.</p><div id="telegramLoginWidget"></div><p class="note">ورود فقط از طریق ویجت رسمی تلگرام انجام می‌شود.</p></div>
+        <div id="profileArea" style="display:none"><h2>پروفایل من</h2><div class="result"><span>نام کاربری</span><strong id="accountName">—</strong></div><p class="sub" id="accountUsername"></p><button class="btn ghost" onclick="logoutTelegram()">خروج از حساب</button></div>
+      </article>
+      <article class="extra-panel"><h2>سبد خرید</h2><div id="cartItems"><p class="lead">سبد خریدت خالیه.</p></div><div class="result"><span>جمع سبد</span><strong id="cartTotal">۰ تومان</strong></div><div class="buy-form"><label>توضیحات سفارش (اختیاری)<textarea id="cartDetails" placeholder="مثلاً آیدی تلگرام یا توضیحات تکمیلی"></textarea></label><button class="btn widebtn" onclick="checkoutCart()">ثبت سفارش و ارسال برای مدیریت</button></div></article>
+      <article class="extra-panel" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>تاریخچه و پیگیری سفارش‌ها</h2><button class="btn ghost" onclick="loadMyOrders()">به‌روزرسانی</button></div><div id="ordersList"><p class="lead">برای مشاهده سفارش‌ها ابتدا وارد حساب تلگرام شو.</p></div></article>
+    </div>
+  </div>
+</section>
 </main>
 <footer><div class="wrap foot"><span>© 2026 Spider man — تمامی حقوق محفوظ است.</span><a href="https://t.me/SAPSOD" target="_blank" rel="noopener">کانال تلگرام: @SAPSOD</a></div></footer>
 <div class="toast" id="toast"></div>
@@ -312,6 +338,7 @@ a,button{-webkit-tap-highlight-color:transparent}
    سود استارز/گیفت: ۲۰,۰۰۰ تومان به ازای هر بسته ۵۰ ستاره
 */
 const CONFIG = {
+  apiBase: "https://spidermana-bot.fadehost.app",
   orderApi: "https://spidermana-bot.fadehost.app/api/public-orders",
   supportLinks: ["https://t.me/izorr", "https://t.me/dwmao"],
   channel: "https://t.me/SAPSOD",
@@ -345,11 +372,47 @@ function showPage(id){
  requestAnimationFrame(()=>{
   if(id==='shop') drawChart(candles,'tonChart');
   if(id==='sellTon') drawChart(candles,'sellTonChart');
+  if(id==='account'){renderCart();mountTelegramLogin();if(accountToken){if(!currentAccount)accountFetch('/api/account').then(d=>{currentAccount=d.user;showAccountProfile()}).catch(()=>logoutTelegram());loadMyOrders();}}
  });
 }
 document.querySelectorAll('.links button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
 function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');clearTimeout(window._toast);window._toast=setTimeout(()=>el.classList.remove('show'),3000)}
+const ACCOUNT_TOKEN_KEY='spiderman_telegram_token';
+let accountToken=localStorage.getItem(ACCOUNT_TOKEN_KEY)||'';
+let currentAccount=null;
+let cart=JSON.parse(localStorage.getItem('spiderman_cart')||'[]');
+function moneyNumber(v){if(typeof v==='number')return Math.max(0,Math.round(v));const normalized=String(v||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));const n=Number(normalized.replace(/[^0-9.]/g,''));return Number.isFinite(n)?Math.max(0,Math.round(n)):0}
+function saveCart(){localStorage.setItem('spiderman_cart',JSON.stringify(cart));renderCart()}
+function addToCart(name,price,quantity=1){
+ const key=name+'|'+price;const old=cart.find(x=>x.key===key);
+ if(old)old.quantity+=quantity;else cart.push({key,name,price:moneyNumber(price),quantity});
+ saveCart();toast('به سبد خرید اضافه شد. برای ثبت نهایی وارد حساب کاربری شو.');
+}
+function removeCartItem(index){cart.splice(index,1);saveCart()}
+function renderCart(){
+ const root=document.getElementById('cartItems');if(!root)return;
+ const count=cart.reduce((n,x)=>n+x.quantity,0);document.getElementById('cartCount').textContent=new Intl.NumberFormat('fa-IR').format(count);
+ root.innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-row"><div><b>${escapeHtml(x.name)}</b><small>${new Intl.NumberFormat('fa-IR').format(x.quantity)} عدد · ${toman(x.price)} برای هر عدد</small></div><div><b>${toman(x.price*x.quantity)}</b><br><button onclick="removeCartItem(${i})">حذف</button></div></div>`).join(''):'<p class="lead">سبد خریدت خالیه.</p>';
+ document.getElementById('cartTotal').textContent=toman(cart.reduce((n,x)=>n+x.price*x.quantity,0));
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function telegramLoginCallback(data){
+ try{const r=await fetch(CONFIG.apiBase+'/api/auth/telegram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'ورود انجام نشد');accountToken=d.token;localStorage.setItem(ACCOUNT_TOKEN_KEY,accountToken);currentAccount=d.user;showAccountProfile();await loadMyOrders();toast('ورود با موفقیت انجام شد.');}
+ catch(e){console.error(e);toast(e.message||'ورود تلگرام ناموفق بود.');}
+}
+window.telegramLoginCallback=telegramLoginCallback;
+function mountTelegramLogin(){const root=document.getElementById('telegramLoginWidget');if(!root||root.dataset.ready)return;root.dataset.ready='1';const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-login','spider_mana_bot');script.setAttribute('data-size','large');script.setAttribute('data-userpic','false');script.setAttribute('data-request-access','write');script.setAttribute('data-onauth','telegramLoginCallback(user)');root.appendChild(script)}
+function showAccountProfile(){document.getElementById('loginArea').style.display='none';document.getElementById('profileArea').style.display='block';document.getElementById('accountName').textContent=[currentAccount?.first_name,currentAccount?.last_name].filter(Boolean).join(' ')||'کاربر تلگرام';document.getElementById('accountUsername').textContent=currentAccount?.username?'@'+currentAccount.username:'بدون یوزرنیم';}
+function logoutTelegram(){accountToken='';currentAccount=null;localStorage.removeItem(ACCOUNT_TOKEN_KEY);document.getElementById('loginArea').style.display='block';document.getElementById('profileArea').style.display='none';document.getElementById('ordersList').innerHTML='<p class="lead">برای مشاهده سفارش‌ها ابتدا وارد حساب تلگرام شو.</p>';toast('از حساب خارج شدی.');}
+async function accountFetch(path,options={}){const r=await fetch(CONFIG.apiBase+path,{...options,headers:{'Content-Type':'application/json','Authorization':'Bearer '+accountToken,...(options.headers||{})}});const d=await r.json();if(!r.ok)throw new Error(d.error||'ارتباط با سرور ناموفق بود');return d}
+async function loadMyOrders(){if(!accountToken){toast('ابتدا با تلگرام وارد شو.');return}try{const d=await accountFetch('/api/my-orders');document.getElementById('ordersList').innerHTML=d.orders.length?d.orders.map(o=>`<div class="order-row"><div><b>${escapeHtml(o.type||'سفارش')}</b><small>کد: ${escapeHtml(o.id)} · ${new Date(o.createdAt).toLocaleString('fa-IR')}</small></div><span class="order-status ${o.status}">${o.status==='approved'?'تأیید شده':o.status==='rejected'?'رد شده':'در انتظار بررسی'}</span></div>`).join(''):'<p class="lead">هنوز سفارشی ثبت نکردی.</p>';}catch(e){toast(e.message)}}
+async function checkoutCart(){
+ if(!accountToken){toast('برای ثبت سفارش ابتدا با تلگرام وارد شو.');mountTelegramLogin();return}
+ if(!cart.length){toast('سبد خرید خالیه.');return}
+ try{const d=await accountFetch('/api/account/orders',{method:'POST',body:JSON.stringify({items:cart.map(x=>({name:x.name,quantity:x.quantity,price:x.price})),details:{توضیحات:document.getElementById('cartDetails').value.trim()||'ندارد'}})});cart=[];saveCart();document.getElementById('cartDetails').value='';toast('سفارش '+d.order.id+' ثبت شد.');await loadMyOrders();}catch(e){toast(e.message)}
+}
+
 function profitForStars(stars){return Math.ceil(stars/50)*CONFIG.starProfitTomanPer50}
 // ارزش هر استار از نرخ روز TON و نسبت دلاری TON محاسبه می‌شود.
 function starBaseToman(stars){if(!tonToman||!starTonRate)return null;return stars*tonToman*starTonRate}
@@ -568,38 +631,36 @@ async function submitTonPurchase(event){
 }
 async function submitBotOrder(type,details){
  try{
-  const response=await fetch(CONFIG.orderApi,{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({type,details})
-  });
+  if(accountToken){
+   const amount=Object.entries(details||{}).find(([k])=>/مبلغ|دریافتی/.test(k));
+   const price=moneyNumber(amount?.[1]||0);
+   await accountFetch('/api/account/orders',{method:'POST',body:JSON.stringify({items:[{name:type,quantity:1,price}],details})});
+   return true;
+  }
+  const response=await fetch(CONFIG.orderApi,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,details})});
   if(!response.ok) throw new Error('HTTP '+response.status);
-  const result=await response.json();
-  if(!result.success) throw new Error('Order not accepted');
-  return true;
- }catch(error){
-  console.error('Order submission error:',error);
-  toast('ارسال سفارش انجام نشد؛ لطفاً چند لحظه بعد دوباره تلاش کن.');
-  return false;
- }
+  const result=await response.json();if(!result.success) throw new Error('Order not accepted');return true;
+ }catch(error){console.error('Order submission error:',error);toast('ارسال سفارش انجام نشد؛ لطفاً چند لحظه بعد دوباره تلاش کن.');return false}
 }
 async function sendOrder(item){
- const details={'درخواست':'ثبت سفارش از فروشگاه Spider man'};
+ let price=0,quantity=1;
  if(item==='خرید تلگرام استارز'){
-  calculateStars();
-  const qty=Number(document.getElementById('starQty').value);
-  const total=document.getElementById('starTotal').textContent;
-  if(!Number.isFinite(qty)||qty<50){toast('حداقل خرید ۵۰ استارز است.');return}
-  details['تعداد استارز']=qty+' عدد';
-  details['مبلغ قابل پرداخت']=total;
+  calculateStars();quantity=Number(document.getElementById('starQty').value);
+  if(!Number.isFinite(quantity)||quantity<50){toast('حداقل خرید ۵۰ استارز است.');return}
+  price=moneyNumber(document.getElementById('starTotal').textContent);
+  addToCart(item+' · '+quantity+' عدد',price,1);return;
  }
- const ok=await submitBotOrder(item,details);
- if(ok) toast('سفارش با موفقیت برای مدیریت ارسال شد.');
+ const gift=GIFTS.find(g=>item.includes(g.fa)&&item.includes('گیفت'));
+ if(gift){const base=starBaseToman(gift.stars);if(base===null){toast('نرخ بازار هنوز دریافت نشده؛ کمی بعد تلاش کن.');return}price=Math.round(base+profitForStars(gift.stars));addToCart(item,price,1);return}
+ const premiumMatch=item.match(/پرمیوم (۳|۶|۱۲) ماهه/);
+ if(premiumMatch){addToCart(item,0,1);toast('محصول به سبد اضافه شد؛ قیمت نهایی با پشتیبانی هماهنگ می‌شود.');return}
+ addToCart(item,price,quantity);
 }
+
 document.getElementById('tonQty').addEventListener('input',calculateTon);
 document.getElementById('starQty').addEventListener('input',calculateStars);
 window.addEventListener('resize',()=>requestAnimationFrame(()=>{drawChart(candles,'tonChart');drawChart(candles,'sellTonChart')}));
-renderGifts();updateZoomLabel();drawChart(candles);drawChart(candles,'sellTonChart');refreshMarket();refreshCandles();
+renderCart();renderGifts();updateZoomLabel();drawChart(candles);drawChart(candles,'sellTonChart');refreshMarket();refreshCandles();
 setInterval(refreshMarket,CONFIG.refreshMs);setInterval(refreshCandles,CONFIG.candleRefreshMs);
 </script>
 </body>
