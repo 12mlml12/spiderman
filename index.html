@@ -312,6 +312,7 @@ a,button{-webkit-tap-highlight-color:transparent}
    سود استارز/گیفت: ۲۰,۰۰۰ تومان به ازای هر بسته ۵۰ ستاره
 */
 const CONFIG = {
+  orderApi: "https://spidermana-bot.fadehost.app/api/public-orders",
   supportLinks: ["https://t.me/izorr", "https://t.me/dwmao"],
   channel: "https://t.me/SAPSOD",
   tonProfitTomanPerCoin: 20000,
@@ -524,12 +525,17 @@ function startTonSale(){
  window.open(url,'_blank','noopener');
  toast('Tonkeeper باز شد؛ آدرس و مقدار را بررسی کن و Memo را خالی بگذار.');
 }
-function confirmTonSale(){
+async function confirmTonSale(){
  if(!pendingTonSale){toast('ابتدا مقدار TON را وارد کن و انتقال را شروع کن.');return}
  const x=pendingTonSale;
- const msg='سلام، برای فروش TON از سایت Spider man انتقال را انجام داده‌ام.\\nمقدار: '+x.qty+' TON\\nنرخ نمایشی: '+toman(x.rate)+' برای هر TON\\nمبلغ محاسباتی: '+toman(x.total)+'\\nآدرس مقصد: '+SALE_WALLET+'\\nلطفاً تراکنش را بررسی کنید. شناسه تراکنش را در صورت نیاز ارسال می‌کنم.';
- window.open('https://t.me/izorr?text='+encodeURIComponent(msg),'_blank','noopener');
- toast('پیام آماده شد؛ پس از باز شدن تلگرام آن را بررسی و ارسال کن.');
+ const ok=await submitBotOrder('فروش TON',{
+  'مقدار TON':x.qty+' TON',
+  'نرخ نمایشی':toman(x.rate)+' برای هر TON',
+  'مبلغ محاسباتی':toman(x.total),
+  'آدرس مقصد':SALE_WALLET,
+  'وضعیت':'کاربر دکمه تأیید انتقال را زده؛ تراکنش باید دستی بررسی شود.'
+ });
+ if(ok) toast('درخواست فروش برای مدیریت ارسال شد.');
 }
 document.getElementById('sellTonQty')?.addEventListener('input',calculateSellTon);
 
@@ -544,7 +550,7 @@ function openTonPurchase(){
   document.getElementById('buyerComment').value='';
   showPage('buyTon');
 }
-function submitTonPurchase(event){
+async function submitTonPurchase(event){
   event.preventDefault();
   const wallet=document.getElementById('buyerWallet').value.trim();
   const comment=document.getElementById('buyerComment').value.trim();
@@ -552,24 +558,43 @@ function submitTonPurchase(event){
   if(!wallet){toast('آدرس کیف پول را وارد کن.');return}
   calculateTon();
   const total=document.getElementById('tonTotal').textContent;
-  const msg='سلام، درخواست خرید TON از فروشگاه Spider man دارم.\\nمقدار: '+q+' TON\\nمبلغ محاسبه‌شده: '+total+'\\nآدرس کیف پول دریافت‌کننده: '+wallet+'\\nتوضیحات: '+(comment||'ندارد')+'\\nلطفاً سفارش را بررسی و راهنمایی کنید.';
-  const choice=confirm('برای ارسال سفارش به پشتیبانی اول (@izorr) گزینه OK را بزن؛ برای پشتیبانی دوم (@dwmao) گزینه Cancel را انتخاب کن.');
-  window.open(CONFIG.supportLinks[choice?0:1]+'?text='+encodeURIComponent(msg),'_blank','noopener');
-  toast('پیام سفارش آماده شد؛ در تلگرام آن را بررسی و ارسال کن.');
+  const ok=await submitBotOrder('خرید TON',{
+    'مقدار':q+' TON',
+    'مبلغ محاسبه‌شده':total,
+    'آدرس کیف پول دریافت‌کننده':wallet,
+    'توضیحات':comment||'ندارد'
+  });
+  if(ok){toast('سفارش با موفقیت برای مدیریت ارسال شد.');showPage('shop')}
 }
-function sendOrder(item){
- let text='سلام، برای '+item+' از فروشگاه Spider man درخواست ثبت سفارش دارم.';
+async function submitBotOrder(type,details){
+ try{
+  const response=await fetch(CONFIG.orderApi,{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({type,details})
+  });
+  if(!response.ok) throw new Error('HTTP '+response.status);
+  const result=await response.json();
+  if(!result.success) throw new Error('Order not accepted');
+  return true;
+ }catch(error){
+  console.error('Order submission error:',error);
+  toast('ارسال سفارش انجام نشد؛ لطفاً چند لحظه بعد دوباره تلاش کن.');
+  return false;
+ }
+}
+async function sendOrder(item){
+ const details={'درخواست':'ثبت سفارش از فروشگاه Spider man'};
  if(item==='خرید تلگرام استارز'){
   calculateStars();
   const qty=Number(document.getElementById('starQty').value);
   const total=document.getElementById('starTotal').textContent;
   if(!Number.isFinite(qty)||qty<50){toast('حداقل خرید ۵۰ استارز است.');return}
-  text+='\nتعداد استارز: '+qty+' عدد\nمبلغ قابل پرداخت: '+total;
+  details['تعداد استارز']=qty+' عدد';
+  details['مبلغ قابل پرداخت']=total;
  }
- const message=encodeURIComponent(text);
- const choice=confirm('برای پیام به پشتیبانی اول (@izorr) گزینه OK را بزن؛ برای پشتیبانی دوم (@dwmao) گزینه Cancel را انتخاب کن.');
- window.open(CONFIG.supportLinks[choice?0:1]+'?text='+message,'_blank','noopener');
- toast('پیام آماده شد؛ در تلگرام آن را بررسی و ارسال کن.');
+ const ok=await submitBotOrder(item,details);
+ if(ok) toast('سفارش با موفقیت برای مدیریت ارسال شد.');
 }
 document.getElementById('tonQty').addEventListener('input',calculateTon);
 document.getElementById('starQty').addEventListener('input',calculateStars);
