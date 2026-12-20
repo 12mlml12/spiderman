@@ -181,22 +181,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(max-width:780px){#account .extra-panel{padding:16px}#account .extra-panel[style*="grid-column"]{grid-column:auto!important}}
 
 
-.reviews-section{padding:64px 0 80px;background:radial-gradient(ellipse at 85% 0%,#153b4b55,transparent 38%),linear-gradient(145deg,#0b111d,#080b13);color:var(--white);margin-top:35px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.reviews-heading{text-align:center;margin-bottom:24px}.reviews-heading span,.modal-kicker{font-size:10px;letter-spacing:3px;font-weight:800;color:var(--cyan)}
-.reviews-heading h2{font-size:30px;margin:9px 0;color:var(--white)}.reviews-heading p,.review-form p{color:var(--muted);font-size:13px}
-.reviews-card{max-width:900px;margin:auto;background:linear-gradient(145deg,#151f30,#0e1522);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 55px #0004;padding:26px;display:grid;grid-template-columns:1.15fr .85fr;gap:26px}
-.comment-list{display:grid;gap:12px;align-content:start}.comment-list .order-row{border:1px solid var(--line);background:#ffffff05;border-radius:14px;padding:15px;color:var(--white)}.comment-list .order-row p{color:#c2ccda;line-height:1.9;margin:8px 0 0}
-.review-empty{color:var(--muted);font-size:13px;padding:20px}.review-form{border-right:1px solid var(--line);padding-right:25px}.review-form h3{color:var(--white);margin:0 0 8px}
-.review-form textarea,.product-modal input{width:100%;border:1px solid var(--line);background:#090f1a;color:var(--white);border-radius:12px;padding:13px;outline:none;font:inherit}
-.review-form textarea{min-height:115px;resize:vertical}.review-submit{width:100%;border:1px solid #56e0ee44;border-radius:12px;padding:13px;background:linear-gradient(110deg,#56e0ee,#8aa4ff);color:#06121b;font-weight:900;margin-top:12px;cursor:pointer}.review-submit span{margin-right:8px}
-.product-modal{display:none;position:fixed;inset:0;background:#070d18d9;z-index:1000;align-items:center;justify-content:center;padding:18px}.product-modal.open{display:flex}
-.product-modal-card{width:min(100%,440px);background:linear-gradient(145deg,#151f30,#0e1522);border:1px solid var(--line);color:var(--white);border-radius:22px;padding:28px;position:relative;box-shadow:0 25px 80px #0008}
-.product-modal-card h2{font-size:22px;margin:10px 0;color:var(--white)}.product-modal-card>p{font-size:12px;color:var(--muted);line-height:1.8}.product-modal-card label{display:block;font-size:12px;font-weight:700;margin-top:15px;color:#dce7f5}
-.product-modal input{display:block;margin-top:7px}.product-modal .btn{background:linear-gradient(110deg,var(--cyan),#8aa4ff);color:#06121b}
-.modal-close{position:absolute;left:16px;top:12px;border:1px solid var(--line);background:#ffffff0b;color:var(--white);border-radius:50%;width:32px;height:32px;font-size:22px;cursor:pointer}
-.modal-hint{text-align:center;font-size:10px!important;margin-bottom:0}.topup-quote{background:#56e0ee0c;border-color:#56e0ee30}.topup-quote strong{color:var(--cyan)!important}
-@media(max-width:700px){.reviews-card{grid-template-columns:1fr;padding:18px}.review-form{border-right:0;border-top:1px solid var(--line);padding:20px 0 0}.reviews-heading h2{font-size:25px}}
-
+#topupPanel input,#topupPanel select,#topupPanel textarea{width:100%;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0b1220;color:var(--white)}#topupPanel label{display:block;margin:12px 0;color:var(--muted);font-size:13px}.ledger-row,.topup-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.ledger-row small,.topup-row small{display:block;color:var(--muted);margin-top:4px}.ledger-plus{color:var(--green)}.ledger-minus{color:var(--red)}
 </style>
 </head>
 <body>
@@ -228,16 +213,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       <article class="card"><div class="ico">◈</div><h3>ارز TON</h3><p>مشاهده نمودار تاریخی قیمت TON در ۷ روز اخیر، تبدیل ارزش دلاری به تومان و محاسبه قیمت فروش با سود فروشگاه.</p></article>
     </div>
     <div class="trust"><div><b>✓</b>محاسبه قیمت به تومان</div><div><b>↻</b>به‌روزرسانی نرخ بازار</div><div><b>⚡</b>ارتباط مستقیم با پشتیبانی</div></div>
-  </div>
-  <section class="reviews-section">
-    <div class="wrap">
-      <div class="reviews-heading"><span>SPIDER MAN COMMUNITY</span><h2>تجربه مشتریان ما</h2><p>نظرها پس از بررسی مدیریت در همین صفحه منتشر می‌شوند.</p></div>
-      <div class="reviews-card">
-        <div id="approvedComments" class="comment-list"><p class="review-empty">در حال دریافت نظرها…</p></div>
-        <div class="review-form"><h3>نظر شما درباره خرید</h3><p>برای ثبت نظر، ابتدا با حساب تلگرام وارد شوید.</p><textarea id="publicCommentText" maxlength="700" placeholder="تجربه‌ات رو با بقیه به اشتراک بذار…"></textarea><button class="review-submit" onclick="submitPublicComment()">ارسال نظر برای بررسی <span>←</span></button></div>
-      </div>
-    </div>
-  </section>
+</div>
 </section>
 
 
@@ -328,13 +304,6 @@ a,button{-webkit-tap-highlight-color:transparent}
       <p class="note">قیمت هر گیفت با نرخ استارز محاسبه می‌شود. نام و تعداد ستاره گیفت‌ها در آرایه GIFTS در کد قابل ویرایش است؛ موجودی و قیمت نهایی را پیش از ثبت سفارش با پشتیبانی هماهنگ کن.</p>
     </article>
 
-    <article class="product">
-      <div class="product-head"><div class="prod-name"><div class="ico">🔓</div><div><h2>باز کردن ولت پروفایل تلگرام</h2><small>فعال‌سازی با نرخ لحظه‌ای TON</small></div></div><span class="pill">0.1 TON</span></div>
-      <div class="sub">قیمت: معادل ۰٫۱ TON با نرخ زنده بازار + ۲۰,۰۰۰ تومان سود</div>
-      <div class="bigprice" id="profileWalletPrice">در حال دریافت نرخ…</div>
-      <button class="btn widebtn" onclick="orderProfileWallet()">سفارش باز کردن ولت پروفایل</button>
-    </article>
-
     <article class="product wide">
       <div class="product-head"><div class="prod-name"><div class="ico">✦</div><div><h2>تلگرام پرمیوم</h2><small>درخواست خرید اشتراک</small></div></div><span class="pill">PREMIUM</span></div>
       <div class="premium-grid">
@@ -353,15 +322,10 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="extra-grid" style="max-width:850px;margin:auto">
       <article class="extra-panel">
         <div id="loginArea"><h2>ورود با تلگرام</h2><p class="lead">برای اتصال حساب، دکمه زیر را بزن. اگر پنجره ورود نمایش داده نشد، دامنه سایت باید در BotFather برای ربات تنظیم شده باشد.</p><div id="telegramLoginWidget"></div><p class="note">ورود فقط از طریق ویجت رسمی تلگرام انجام می‌شود.</p></div>
-        <div id="profileArea" style="display:none"><h2>پروفایل من</h2><div class="result"><span>نام کاربری</span><strong id="accountName">—</strong></div><p class="sub" id="accountUsername"></p><button class="btn ghost" onclick="logoutTelegram()">خروج از حساب</button></div>
+        <div id="profileArea" style="display:none"><h2>پروفایل من</h2><div class="result"><span>نام کاربری</span><strong id="accountName">—</strong></div><p class="sub" id="accountUsername"></p><div class="result"><span>موجودی کیف پول</span><strong id="accountBalance">۰ تومان</strong></div><button class="btn ghost" onclick="refreshAccountData()">به‌روزرسانی حساب</button> <button class="btn ghost" onclick="logoutTelegram()">خروج از حساب</button></div>
       </article>
-      <article class="extra-panel" style="grid-column:1/-1"><h2>افزایش موجودی حساب</h2><p class="lead">درخواست افزایش موجودی پس از بررسی مدیریت تأیید می‌شود.</p>
-        <div class="buy-form"><label>روش افزایش موجودی<select id="topupMethod"><option value="card">کارت‌به‌کارت</option><option value="ton">انتقال TON</option></select></label>
-          <div id="topupCardFields"><label>مبلغ واریزی (تومان)<input id="topupAmount" type="number" min="1000" placeholder="مبلغ را وارد کن"></label><label>تصویر رسید بانکی<input id="topupReceipt" type="file" accept="image/*"></label><label>توضیحات<textarea id="topupNote" placeholder="توضیحات اختیاری"></textarea></label></div>
-          <div id="topupTonFields" style="display:none"><p class="note">آدرس کیف پول مقصد (بدون Comment / Memo):</p><div class="wallet-address" dir="ltr">UQDQG-rUGwVznDM4vQkOiyO-wd5pHC6lQtQK8cOGhckQgdRe</div><button type="button" class="btn ghost" onclick="navigator.clipboard.writeText('UQDQG-rUGwVznDM4vQkOiyO-wd5pHC6lQtQK8cOGhckQgdRe').then(()=>toast('آدرس کپی شد'))">کپی آدرس کیف پول</button><label>مقدار TON انتقال‌یافته<input id="topupTonAmount" type="number" min="0.001" step="0.001" placeholder="مثلاً 0.1"></label><div class="result topup-quote"><span>معادل ریالی مبلغ انتقال</span><strong id="topupTonTomanPreview">در حال دریافت نرخ…</strong></div><p class="note" id="topupTonRateNote">نرخ لحظه‌ای بازار؛ مبلغ نهایی هنگام ثبت درخواست در سرور محاسبه و برای تأیید مدیر ذخیره می‌شود.</p><label>هش تراکنش (اختیاری)<input id="topupTxHash" dir="ltr" placeholder="Transaction hash"></label><p class="note">در کیف پول، فیلد Comment / Memo را کاملاً خالی بگذار.</p></div>
-          <button class="btn widebtn" type="button" onclick="submitTopup()">ارسال درخواست بررسی</button>
-        </div><div class="result"><span>موجودی تأییدشده</span><strong id="accountBalance">۰ تومان</strong></div><div id="topupHistory"></div>
-      </article>
+      <article class="extra-panel" id="topupPanel"><h2>افزایش موجودی</h2><p class="lead">درخواست شارژ با کارت‌به‌کارت یا TON ثبت می‌شود. مبلغ فقط پس از بررسی و تأیید مدیریت به موجودی اضافه خواهد شد.</p><div class="buy-form"><label>روش شارژ<select id="topupMethod" onchange="switchTopupMethod()"><option value="card">کارت‌به‌کارت با ارسال رسید</option><option value="ton">TON با بررسی دستی تراکنش</option></select></label><div id="cardTopupFields"><label>مبلغ (تومان)<input id="topupAmount" type="number" min="1000" step="1000" placeholder="مثلاً ۱۰۰۰۰۰"></label><label>تصویر رسید پرداخت<input id="topupReceipt" type="file" accept="image/jpeg,image/png,image/webp"></label><label>توضیحات (اختیاری)<textarea id="topupNote" placeholder="چهار رقم آخر کارت یا توضیح پرداخت"></textarea></label></div><div id="tonTopupFields" style="display:none"><label>مقدار TON<input id="topupTonAmount" type="number" min="0.001" step="0.001" placeholder="مثلاً ۱"></label><label>شناسه تراکنش / TX Hash (اختیاری)<input id="topupTxHash" type="text" placeholder="شناسه تراکنش"></label><p class="note">پس از انتقال، درخواست را ثبت کن. تأیید پرداخت TON به‌صورت دستی توسط مدیریت انجام می‌شود.</p></div><button class="btn widebtn" onclick="submitTopup()">ثبت درخواست افزایش موجودی</button></div><div id="topupHistory"><p class="lead">برای مشاهده درخواست‌ها وارد حساب تلگرام شو.</p></div></article>
+      <article class="extra-panel"><h2>گردش حساب</h2><div id="ledgerList"><p class="lead">هنوز تراکنشی ثبت نشده است.</p></div></article>
       <article class="extra-panel"><h2>سبد خرید</h2><div id="cartItems"><p class="lead">سبد خریدت خالیه.</p></div><div class="result"><span>جمع سبد</span><strong id="cartTotal">۰ تومان</strong></div><div class="buy-form"><label>توضیحات سفارش (اختیاری)<textarea id="cartDetails" placeholder="مثلاً آیدی تلگرام یا توضیحات تکمیلی"></textarea></label><button class="btn widebtn" onclick="checkoutCart()">ثبت سفارش و ارسال برای مدیریت</button></div></article>
       <article class="extra-panel" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>تاریخچه و پیگیری سفارش‌ها</h2><button class="btn ghost" onclick="loadMyOrders()">به‌روزرسانی</button></div><div id="ordersList"><p class="lead">برای مشاهده سفارش‌ها ابتدا وارد حساب تلگرام شو.</p></div></article>
     </div>
@@ -370,7 +334,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 </main>
 <footer><div class="wrap foot"><span>© 2026 Spider man — تمامی حقوق محفوظ است.</span><a href="https://t.me/SAPSOD" target="_blank" rel="noopener">کانال تلگرام: @SAPSOD</a></div></footer>
 <div class="toast" id="toast"></div>
-<div class="product-modal" id="productDetailsModal" aria-hidden="true"><div class="product-modal-card"><button class="modal-close" type="button" onclick="closeProductDetails()">×</button><span class="modal-kicker">ORDER DETAILS</span><h2>اطلاعات دریافت محصول</h2><p id="modalProductName">برای تکمیل سفارش، اطلاعات زیر را وارد کن.</p><label>یوزرنیم اکانت تلگرام<input id="productTelegramUsername" dir="ltr" placeholder="@username یا username" maxlength="64"></label><label>شماره تلفن متصل به اکانت تلگرام<input id="productPhone" type="tel" dir="ltr" placeholder="مثلاً 09xxxxxxxxx" maxlength="20"></label><button class="btn widebtn" type="button" onclick="confirmProductDetails()">افزودن به سبد خرید</button><p class="modal-hint">این اطلاعات همراه سفارش برای مدیریت ارسال می‌شود.</p></div></div>
 
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/tgs-player.js"></script>
 <script>
@@ -381,7 +344,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 */
 const CONFIG = {
   apiBase: "https://spidermana-bot.fadehost.app",
-  tonWallet: "UQDQG-rUGwVznDM4vQkOiyO-wd5pHC6lQtQK8cOGhckQgdRe",
   orderApi: "https://spidermana-bot.fadehost.app/api/public-orders",
   supportLinks: ["https://t.me/izorr", "https://t.me/dwmao"],
   channel: "https://t.me/SAPSOD",
@@ -394,11 +356,11 @@ const CONFIG = {
 
 const GIFT_CDN = "https://denzyve.github.io/cdn-telegram-gifts/assets";
 const GIFTS = [
-  {name:"Teddy Bear",fa:"تدی",stars:15,id:"5170233102089322756",fixedPrice:73000},
-  {name:"Rose",fa:"رز",stars:25,id:"5168103777563050263",fixedPrice:130000},
-  {name:"Gift Box",fa:"هدیه",stars:25,id:"5170250947678437525",fixedPrice:130000},
-  {name:"Cake",fa:"کیک",stars:50,id:"5170144170496491616",fixedPrice:255000},
-  {name:"Diamond",fa:"الماس",stars:100,id:"5170521118301225164",fixedPrice:485000},
+  {name:"Teddy Bear",fa:"تدی",stars:15,id:"5170233102089322756"},
+  {name:"Rose",fa:"رز",stars:25,id:"5168103777563050263"},
+  {name:"Gift Box",fa:"جعبه هدیه",stars:25,id:"5170250947678437525"},
+  {name:"Cake",fa:"کیک",stars:50,id:"5170144170496491616"},
+  {name:"Diamond",fa:"الماس",stars:100,id:"5170521118301225164"},
   {name:"Trophy",fa:"جام",stars:1000,id:"5168043875654172773"}
 ];
 let tonToman=null,usdtToman=null,tonUsd=null,starTonRate=null,candles=[],lastMarketUpdate=0;
@@ -415,7 +377,7 @@ function showPage(id){
  requestAnimationFrame(()=>{
   if(id==='shop') drawChart(candles,'tonChart');
   if(id==='sellTon') drawChart(candles,'sellTonChart');
-  if(id==='account'){renderCart();mountTelegramLogin();if(accountToken){if(!currentAccount)accountFetch('/api/account').then(d=>{currentAccount=d.user;showAccountProfile()}).catch(()=>logoutTelegram());loadMyOrders();loadTopups();loadApprovedComments();}}
+  if(id==='account'){renderCart();mountTelegramLogin();if(accountToken){if(!currentAccount)accountFetch('/api/account').then(d=>{currentAccount=d.user;showAccountProfile()}).catch(()=>logoutTelegram());loadMyOrders();refreshAccountData().catch(e=>toast(e.message));}}
  });
 }
 document.querySelectorAll('.links button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
@@ -429,49 +391,57 @@ let currentAccount=null;
 let cart=JSON.parse(localStorage.getItem('spiderman_cart')||'[]');
 function moneyNumber(v){if(typeof v==='number')return Math.max(0,Math.round(v));const normalized=String(v||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));const n=Number(normalized.replace(/[^0-9.]/g,''));return Number.isFinite(n)?Math.max(0,Math.round(n)):0}
 function saveCart(){localStorage.setItem('spiderman_cart',JSON.stringify(cart));renderCart()}
-let pendingCartItem=null;
 function addToCart(name,price,quantity=1){
- const requiresDetails=/گیفت|پرمیوم|ولت پروفایل|استارز/i.test(name);
- if(requiresDetails){pendingCartItem={name,price:moneyNumber(price),quantity};document.getElementById('modalProductName').textContent='برای محصول «'+name+'» یوزرنیم و شماره تلفن اکانت تلگرام را وارد کن.';document.getElementById('productTelegramUsername').value='';document.getElementById('productPhone').value='';document.getElementById('productDetailsModal').classList.add('open');document.getElementById('productDetailsModal').setAttribute('aria-hidden','false');return;}
- putCartItem(name,price,quantity,{});
-}
-function putCartItem(name,price,quantity,productDetails){
- const key=name+'|'+price+'|'+(productDetails.username||'')+'|'+(productDetails.phone||'');const old=cart.find(x=>x.key===key);
- if(old)old.quantity+=quantity;else cart.push({key,name,price:moneyNumber(price),quantity,productDetails});
- saveCart();toast('اطلاعات محصول ثبت و به سبد خرید اضافه شد.');
-}
-function closeProductDetails(){pendingCartItem=null;document.getElementById('productDetailsModal').classList.remove('open');document.getElementById('productDetailsModal').setAttribute('aria-hidden','true')}
-function confirmProductDetails(){
- if(!pendingCartItem)return;
- const username=document.getElementById('productTelegramUsername').value.trim().replace(/^@/,'');
- const phone=document.getElementById('productPhone').value.trim();
- if(!/^[A-Za-z0-9_]{5,32}$/.test(username)){toast('یوزرنیم تلگرام را درست وارد کن.');return}
- if(!/^\+?[0-9۰-۹٠-٩\s()-]{8,20}$/.test(phone)){toast('شماره تلفن معتبر وارد کن.');return}
- const item=pendingCartItem;closeProductDetails();putCartItem(item.name,item.price,item.quantity,{username:'@'+username,phone});
+ const key=name+'|'+price;const old=cart.find(x=>x.key===key);
+ if(old)old.quantity+=quantity;else cart.push({key,name,price:moneyNumber(price),quantity});
+ saveCart();toast('به سبد خرید اضافه شد. برای ثبت نهایی وارد حساب کاربری شو.');
 }
 function removeCartItem(index){cart.splice(index,1);saveCart()}
 function renderCart(){
  const root=document.getElementById('cartItems');if(!root)return;
  const count=cart.reduce((n,x)=>n+x.quantity,0);document.getElementById('cartCount').textContent=new Intl.NumberFormat('fa-IR').format(count);
  const mobileCount=document.getElementById('mobileCartCount');if(mobileCount)mobileCount.textContent=new Intl.NumberFormat('fa-IR').format(count);
- root.innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-row"><div><b>${escapeHtml(x.name)}</b><small>${new Intl.NumberFormat('fa-IR').format(x.quantity)} عدد · ${toman(x.price)} برای هر عدد${x.productDetails?'<br>تلگرام: '+escapeHtml(x.productDetails.username)+' · تلفن: '+escapeHtml(x.productDetails.phone):''}</small></div><div><b>${toman(x.price*x.quantity)}</b><br><button onclick="removeCartItem(${i})">حذف</button></div></div>`).join(''):'<p class="lead">سبد خریدت خالیه.</p>';
+ root.innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-row"><div><b>${escapeHtml(x.name)}</b><small>${new Intl.NumberFormat('fa-IR').format(x.quantity)} عدد · ${toman(x.price)} برای هر عدد</small></div><div><b>${toman(x.price*x.quantity)}</b><br><button onclick="removeCartItem(${i})">حذف</button></div></div>`).join(''):'<p class="lead">سبد خریدت خالیه.</p>';
  document.getElementById('cartTotal').textContent=toman(cart.reduce((n,x)=>n+x.price*x.quantity,0));
 }
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function telegramLoginCallback(data){
- try{const r=await fetch(CONFIG.apiBase+'/api/auth/telegram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'ورود انجام نشد');accountToken=d.token;localStorage.setItem(ACCOUNT_TOKEN_KEY,accountToken);currentAccount=d.user;showAccountProfile();await loadMyOrders();await loadTopups();await loadApprovedComments();toast('ورود با موفقیت انجام شد.');}
+ try{const r=await fetch(CONFIG.apiBase+'/api/auth/telegram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'ورود انجام نشد');accountToken=d.token;localStorage.setItem(ACCOUNT_TOKEN_KEY,accountToken);currentAccount=d.user;showAccountProfile();await Promise.all([loadMyOrders(),refreshAccountData()]);toast('ورود با موفقیت انجام شد.');}
  catch(e){console.error(e);toast(e.message||'ورود تلگرام ناموفق بود.');}
 }
 window.telegramLoginCallback=telegramLoginCallback;
 function mountTelegramLogin(){const root=document.getElementById('telegramLoginWidget');if(!root||root.dataset.ready)return;root.dataset.ready='1';const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-login','spider_mana_bot');script.setAttribute('data-size','large');script.setAttribute('data-userpic','false');script.setAttribute('data-request-access','write');script.setAttribute('data-onauth','telegramLoginCallback(user)');root.appendChild(script)}
-function showAccountProfile(){document.getElementById('loginArea').style.display='none';document.getElementById('profileArea').style.display='block';document.getElementById('accountName').textContent=[currentAccount?.first_name,currentAccount?.last_name].filter(Boolean).join(' ')||'کاربر تلگرام';document.getElementById('accountUsername').textContent=currentAccount?.username?'@'+currentAccount.username:'بدون یوزرنیم';}
+function showAccountProfile(){document.getElementById('loginArea').style.display='none';document.getElementById('profileArea').style.display='block';document.getElementById('accountName').textContent=[currentAccount?.first_name,currentAccount?.last_name].filter(Boolean).join(' ')||'کاربر تلگرام';document.getElementById('accountUsername').textContent=currentAccount?.username?'@'+currentAccount.username:'بدون یوزرنیم';refreshAccountData().catch(e=>toast(e.message));}
 function logoutTelegram(){accountToken='';currentAccount=null;localStorage.removeItem(ACCOUNT_TOKEN_KEY);document.getElementById('loginArea').style.display='block';document.getElementById('profileArea').style.display='none';document.getElementById('ordersList').innerHTML='<p class="lead">برای مشاهده سفارش‌ها ابتدا وارد حساب تلگرام شو.</p>';toast('از حساب خارج شدی.');}
 async function accountFetch(path,options={}){const r=await fetch(CONFIG.apiBase+path,{...options,headers:{'Content-Type':'application/json','Authorization':'Bearer '+accountToken,...(options.headers||{})}});const d=await r.json();if(!r.ok)throw new Error(d.error||'ارتباط با سرور ناموفق بود');return d}
+async function refreshAccountData(){
+ if(!accountToken)return;
+ const [summary,ledger]=await Promise.all([accountFetch('/api/account/summary'),accountFetch('/api/account/ledger')]);
+ const balance=document.getElementById('accountBalance');if(balance)balance.textContent=toman(summary.balance||0);
+ const tops=document.getElementById('topupHistory');if(tops)tops.innerHTML=summary.topups?.length?summary.topups.map(x=>`<div class="topup-row"><div><b>${x.method==='card'?'کارت‌به‌کارت':'TON'} · ${escapeHtml(x.amountLabel||'')}</b><small>کد ${escapeHtml(x.id)} · ${new Date(x.createdAt).toLocaleString('fa-IR')}</small></div><span class="order-status ${x.status}">${x.status==='approved'?'تأیید و شارژ شد':x.status==='rejected'?'رد شد':'در انتظار بررسی'}</span></div>`).join(''):'<p class="lead">درخواست شارژی ثبت نشده است.</p>';
+ const led=document.getElementById('ledgerList');if(led)led.innerHTML=ledger.entries?.length?ledger.entries.map(x=>`<div class="ledger-row"><div><b>${escapeHtml(x.description||'تراکنش')}</b><small>${new Date(x.createdAt).toLocaleString('fa-IR')}</small></div><strong class="${Number(x.amount)>=0?'ledger-plus':'ledger-minus'}">${Number(x.amount)>=0?'+':'−'}${toman(Math.abs(Number(x.amount)||0))}</strong></div>`).join(''):'<p class="lead">هنوز تراکنشی ثبت نشده است.</p>';
+}
+function switchTopupMethod(){const ton=document.getElementById('topupMethod').value==='ton';document.getElementById('cardTopupFields').style.display=ton?'none':'block';document.getElementById('tonTopupFields').style.display=ton?'block':'none';}
+async function submitTopup(){
+ if(!accountToken){toast('ابتدا با تلگرام وارد حساب شو.');mountTelegramLogin();return}
+ const method=document.getElementById('topupMethod').value;let body;
+ if(method==='card'){
+  const amountToman=moneyNumber(document.getElementById('topupAmount').value),file=document.getElementById('topupReceipt').files[0];
+  if(amountToman<1000){toast('مبلغ باید حداقل ۱۰۰۰ تومان باشد.');return}if(!file){toast('تصویر رسید پرداخت را انتخاب کن.');return}if(file.size>3*1024*1024){toast('حجم تصویر باید کمتر از ۳ مگابایت باشد.');return}
+  const receipt=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('خواندن تصویر رسید ناموفق بود.'));reader.readAsDataURL(file)});
+  body={method:'card',amountToman,receipt,note:document.getElementById('topupNote').value.trim()};
+ }else{
+  const amountTon=Number(document.getElementById('topupTonAmount').value);if(!Number.isFinite(amountTon)||amountTon<=0){toast('مقدار TON معتبر وارد کن.');return}
+  body={method:'ton',amountTon,txHash:document.getElementById('topupTxHash').value.trim()};
+ }
+ try{const d=await accountFetch('/api/topups',{method:'POST',body:JSON.stringify(body)});toast('درخواست شارژ با کد '+d.id+' ثبت شد؛ پس از تأیید مدیریت موجودی اضافه می‌شود.');document.getElementById('topupAmount').value='';document.getElementById('topupReceipt').value='';document.getElementById('topupNote').value='';document.getElementById('topupTonAmount').value='';document.getElementById('topupTxHash').value='';await refreshAccountData();}
+ catch(e){toast(e.message||'ثبت درخواست شارژ ناموفق بود.');}
+}
 async function loadMyOrders(){if(!accountToken){toast('ابتدا با تلگرام وارد شو.');return}try{const d=await accountFetch('/api/my-orders');document.getElementById('ordersList').innerHTML=d.orders.length?d.orders.map(o=>`<div class="order-row"><div><b>${escapeHtml(o.type||'سفارش')}</b><small>کد: ${escapeHtml(o.id)} · ${new Date(o.createdAt).toLocaleString('fa-IR')}</small></div><span class="order-status ${o.status}">${o.status==='approved'?'تأیید شده':o.status==='rejected'?'رد شده':'در انتظار بررسی'}</span></div>`).join(''):'<p class="lead">هنوز سفارشی ثبت نکردی.</p>';}catch(e){toast(e.message)}}
 async function checkoutCart(){
  if(!accountToken){toast('برای ثبت سفارش ابتدا با تلگرام وارد شو.');mountTelegramLogin();return}
  if(!cart.length){toast('سبد خرید خالیه.');return}
- try{const d=await accountFetch('/api/account/orders',{method:'POST',body:JSON.stringify({items:cart.map(x=>({name:x.name,quantity:x.quantity,price:x.price,productDetails:x.productDetails||{}})),details:{توضیحات:document.getElementById('cartDetails').value.trim()||'ندارد'}})});cart=[];saveCart();document.getElementById('cartDetails').value='';toast('سفارش '+d.order.id+' ثبت شد.');await loadMyOrders();}catch(e){toast(e.message)}
+ try{const d=await accountFetch('/api/account/orders',{method:'POST',body:JSON.stringify({items:cart.map(x=>({name:x.name,quantity:x.quantity,price:x.price})),details:{توضیحات:document.getElementById('cartDetails').value.trim()||'ندارد'}})});cart=[];saveCart();document.getElementById('cartDetails').value='';toast('سفارش '+d.order.id+' ثبت شد.');await loadMyOrders();}catch(e){toast(e.message)}
 }
 
 function profitForStars(stars){return Math.ceil(stars/50)*CONFIG.starProfitTomanPer50}
@@ -483,7 +453,7 @@ function renderGifts(){
  updateGiftPrices();
 }
 function updateGiftPrices(){
- GIFTS.forEach((g,i)=>{const el=document.getElementById('giftPrice'+i);if(el){const base=starBaseToman(g.stars);el.textContent=g.fixedPrice?toman(g.fixedPrice)+' · قیمت تخفیفی':(base===null?'نرخ در دسترس نیست':toman(base+profitForStars(g.stars)));}});
+ GIFTS.forEach((g,i)=>{const el=document.getElementById('giftPrice'+i);if(el){const base=starBaseToman(g.stars);el.textContent=base===null?'نرخ در دسترس نیست':toman(base+profitForStars(g.stars));}});
 }
 function calculateTon(){
  const q=Number(document.getElementById('tonQty').value),el=document.getElementById('tonTotal');
@@ -503,37 +473,9 @@ function updatePrices(){
    calculateSellTon();
   if(tonUsd)document.getElementById('tonUsd').textContent=usdFmt.format(tonUsd)+' USD';
   document.getElementById('starBase').textContent=starBaseToman(1)===null?'—':toman(starBaseToman(1))+' / هر استار';
-  calculateTon();calculateStars();updateGiftPrices();updateProfileWalletPrice();
+  calculateTon();calculateStars();updateGiftPrices();
  }
 }
-function updateProfileWalletPrice(){const el=document.getElementById('profileWalletPrice');if(el)el.textContent=tonToman?toman(tonToman*0.1+20000):'نرخ بازار در دسترس نیست';}
-function orderProfileWallet(){if(!tonToman){toast('ابتدا نرخ TON دریافت شود.');return}const price=Math.round(tonToman*.1+20000);addToCart('باز کردن ولت پروفایل تلگرام · 0.1 TON',price,1);showPage('account')}
-const topupMethodEl=document.getElementById('topupMethod');
-if(topupMethodEl)topupMethodEl.addEventListener('change',()=>{const ton=topupMethodEl.value==='ton';document.getElementById('topupCardFields').style.display=ton?'none':'block';document.getElementById('topupTonFields').style.display=ton?'block':'none';if(ton)refreshTopupTonQuote()});
-let topupTonRateToman=0;
-async function refreshTopupTonQuote(){try{const r=await fetch(CONFIG.apiBase+'/api/ton-rate');const d=await r.json();if(!r.ok||!d.success)throw new Error('rate unavailable');topupTonRateToman=Number(d.rateToman)||0;document.getElementById('topupTonRateNote').textContent='نرخ هر TON: '+toman(topupTonRateToman)+' · معادل ریالی تقریبی؛ مبلغ نهایی هنگام ثبت درخواست قفل می‌شود.';calculateTopupTonPreview()}catch(e){document.getElementById('topupTonRateNote').textContent='دریافت نرخ بازار ممکن نشد؛ کمی بعد دوباره تلاش کن.'}}
-function calculateTopupTonPreview(){const amount=Number(document.getElementById('topupTonAmount').value);const el=document.getElementById('topupTonTomanPreview');if(!el)return;el.textContent=topupTonRateToman>0&&amount>0?toman(amount*topupTonRateToman):'— تومان'}
-document.getElementById('topupTonAmount')?.addEventListener('input',calculateTopupTonPreview);
-refreshTopupTonQuote();
-setInterval(()=>{if(document.getElementById('topupMethod')?.value==='ton')refreshTopupTonQuote()},30000);
-async function submitTopup(){
- if(!accountToken){toast('ابتدا با تلگرام وارد حساب شو.');return}
- const method=document.getElementById('topupMethod').value;let payload={method};
- if(method==='card'){
-  const amount=Number(document.getElementById('topupAmount').value),file=document.getElementById('topupReceipt').files[0];
-  if(!amount||amount<1000||!file){toast('مبلغ و تصویر رسید بانکی را وارد کن.');return}
-  if(file.size>4*1024*1024){toast('حجم تصویر رسید باید کمتر از ۴ مگابایت باشد.');return}
-  payload.amountToman=amount;payload.note=document.getElementById('topupNote').value;payload.receipt=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
- }else{
-  const amount=Number(document.getElementById('topupTonAmount').value);if(!amount||amount<=0){toast('مقدار TON را وارد کن.');return}
-  payload.amountTon=amount;payload.txHash=document.getElementById('topupTxHash').value.trim();payload.memo='';
- }
- try{const d=await accountFetch('/api/topups',{method:'POST',body:JSON.stringify(payload)});if(method==='ton'&&d.amountToman){document.getElementById('topupTonRateNote').textContent='مبلغ ثبت‌شده برای شارژ پس از تأیید: '+toman(d.amountToman)+' (معادل '+d.amountTon+' TON).';}toast('درخواست ثبت شد؛ پس از تأیید مدیر دقیقاً '+(d.amountToman?toman(d.amountToman):'مبلغ ثبت‌شده')+' به موجودی اضافه می‌شود.');await loadTopups();}
- catch(e){toast(e.message)}
-}
-async function loadTopups(){if(!accountToken)return;try{const d=await accountFetch('/api/account/summary');document.getElementById('accountBalance').textContent=toman(d.balance||0);document.getElementById('topupHistory').innerHTML=(d.topups||[]).map(x=>`<div class="order-row"><span>${escapeHtml(x.method==='ton'?'افزایش موجودی TON':'کارت‌به‌کارت')} · ${escapeHtml(String(x.amountLabel||''))}</span><span class="order-status ${x.status}">${x.status==='approved'?'تأیید شد':x.status==='rejected'?'رد شد':'در انتظار بررسی'}</span></div>`).join('')||'<p class="note">درخواستی ثبت نشده است.</p>';}catch(e){console.warn(e)}}
-async function submitPublicComment(){if(!accountToken){toast('برای ثبت نظر ابتدا با تلگرام وارد شو.');return}const text=document.getElementById('publicCommentText').value.trim();if(text.length<3){toast('متن نظر کوتاه است.');return}try{await accountFetch('/api/comments',{method:'POST',body:JSON.stringify({text})});document.getElementById('publicCommentText').value='';toast('نظر برای تأیید مدیریت ارسال شد.');}catch(e){toast(e.message)}}
-async function loadApprovedComments(){try{const r=await fetch(CONFIG.apiBase+'/api/comments');const d=await r.json();document.getElementById('approvedComments').innerHTML=(d.comments||[]).map(c=>`<div class="order-row"><div><b>${escapeHtml(c.name||'کاربر')}</b><p>${escapeHtml(c.text)}</p></div></div>`).join('')||'<p class="note">هنوز نظری منتشر نشده است.</p>';}catch(e){}}
 function drawChart(data,canvasId='tonChart'){
  const c=document.getElementById(canvasId);if(!c)return;
  const ctx=c.getContext('2d'),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;
@@ -740,7 +682,7 @@ async function sendOrder(item){
   addToCart(item+' · '+quantity+' عدد',price,1);return;
  }
  const gift=GIFTS.find(g=>item.includes(g.fa)&&item.includes('گیفت'));
- if(gift){const base=starBaseToman(gift.stars);if(!gift.fixedPrice&&base===null){toast('نرخ بازار هنوز دریافت نشده؛ کمی بعد تلاش کن.');return}price=gift.fixedPrice||Math.round(base+profitForStars(gift.stars));addToCart(item,price,1);return}
+ if(gift){const base=starBaseToman(gift.stars);if(base===null){toast('نرخ بازار هنوز دریافت نشده؛ کمی بعد تلاش کن.');return}price=Math.round(base+profitForStars(gift.stars));addToCart(item,price,1);return}
  const premiumMatch=item.match(/پرمیوم (۳|۶|۱۲) ماهه/);
  if(premiumMatch){addToCart(item,0,1);toast('محصول به سبد اضافه شد؛ قیمت نهایی با پشتیبانی هماهنگ می‌شود.');return}
  addToCart(item,price,quantity);
@@ -749,7 +691,7 @@ async function sendOrder(item){
 document.getElementById('tonQty').addEventListener('input',calculateTon);
 document.getElementById('starQty').addEventListener('input',calculateStars);
 window.addEventListener('resize',()=>requestAnimationFrame(()=>{drawChart(candles,'tonChart');drawChart(candles,'sellTonChart')}));
-renderCart();renderGifts();loadApprovedComments();updateZoomLabel();drawChart(candles);drawChart(candles,'sellTonChart');refreshMarket();refreshCandles();
+renderCart();renderGifts();updateZoomLabel();drawChart(candles);drawChart(candles,'sellTonChart');refreshMarket();refreshCandles();
 setInterval(refreshMarket,CONFIG.refreshMs);setInterval(refreshCandles,CONFIG.candleRefreshMs);
 </script>
 </body>
