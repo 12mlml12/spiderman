@@ -520,55 +520,36 @@ async function fetchJsonWithTimeout(url,timeoutMs=12000){
   return await response.json();
  }finally{clearTimeout(timer)}
 }
-function orderbookToman(book){
- if(!book||book.status==='failed')return null;
- const ask=Number(book.asks?.[0]?.[0]);
- const bid=Number(book.bids?.[0]?.[0]);
- const last=Number(book.lastTradePrice);
- const rial=Number.isFinite(ask)&&ask>0&&Number.isFinite(bid)&&bid>0
-  ?(ask+bid)/2:(Number.isFinite(last)&&last>0?last:null);
- return rial===null?null:rial/10; // قیمت API ریال است؛ نمایش سایت تومان است.
-}
 async function getLiveMarket(){
- // ابتدا پاسخ یک‌جای بازارها و در صورت نبودن نماد، endpoint اختصاصی را امتحان می‌کنیم.
- let all=null;
- try{all=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/all')}catch(e){/* fallback پایین‌تر */}
- let gramBook=all?.GRAMIRT;
- let usdtBook=all?.USDTIRT;
- if(!gramBook){
-  gramBook=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/GRAMIRT');
- }
- if(!usdtBook){
-  try{usdtBook=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/USDTIRT')}catch(e){/* قیمت دلاری اختیاری است */}
- }
- const t=orderbookToman(gramBook),u=orderbookToman(usdtBook);
- if(!t)throw new Error('بازار GRAMIRT در پاسخ نوبیتکس موجود نیست یا داده معتبر ندارد.');
- tonToman=t;
- if(u)usdtToman=u;
- tonUsd=(usdtToman&&tonToman)?tonToman/usdtToman:null;
- if(starTonRate===null&&tonUsd)starTonRate=CONFIG.starUsdRate/tonUsd;
- lastMarketUpdate=Date.now();
+ // نرخ اصلی از سرور فروشگاه می‌آید: قیمت جهانی TON × نرخ لحظه‌ای تتر در بازار ایران.
+ const data=await fetchJsonWithTimeout(CONFIG.apiBase+'/api/ton-rate',12000);
+ if(!data?.success||!(Number(data.rateToman)>0))throw new Error(data?.error||'نرخ بازار از سرور دریافت نشد.');
+ tonToman=Number(data.rateToman);
+ tonUsd=Number(data.tonUsd)||null;
+ usdtToman=Number(data.usdtToman)||null;
+ if(tonUsd&&tonToman)starTonRate=CONFIG.starUsdRate/tonUsd;
+ lastMarketUpdate=Number(data.updatedAt)||Date.now();
  updatePrices();
  const status=document.getElementById('marketStatus');
- if(status)status.textContent='اتصال برقرار است · نرخ بازار هر ۵ ثانیه بررسی می‌شود';
+ if(status)status.textContent='نرخ بازار TON از قیمت جهانی و نرخ تتر بازار ایران دریافت شد.';
  const updated=document.getElementById('updatedAt');
  if(updated)updated.textContent='آخرین دریافت موفق: '+new Date(lastMarketUpdate).toLocaleTimeString('fa-IR');
 }
 async function getCandles(){
- const to=Math.floor(Date.now()/1000),from=to-7*24*60*60;
- const url=`https://apiv2.nobitex.ir/market/udf/history?symbol=GRAMIRT&resolution=60&from=${from}&to=${to}`;
- const j=await fetchJsonWithTimeout(url,15000);
- if(j.s!=='ok'||!Array.isArray(j.t)||!j.t.length)throw new Error('برای این بازه کندلی از نوبیتکس دریافت نشد.');
- const count=Math.min(j.t.length,j.o?.length||0,j.h?.length||0,j.l?.length||0,j.c?.length||0);
+ // نمودار از تاریخچه قیمت جهانی TON ساخته می‌شود؛ برای تبدیل به تومان از نرخ USD/تومان همان API استفاده می‌کنیم.
+ const data=await fetchJsonWithTimeout('https://api.coingecko.com/api/v3/coins/the-open-network/market_chart?vs_currency=usd&days=7&interval=hourly',15000);
+ if(!Array.isArray(data?.prices)||data.prices.length<2)throw new Error('تاریخچه قیمت TON در دسترس نیست.');
+ let usdToman=usdtToman;
+ if(!(usdToman>0)&&tonToman>0&&tonUsd>0)usdToman=tonToman/tonUsd;
+ if(!(usdToman>0))throw new Error('نرخ تبدیل دلار به تومان هنوز دریافت نشده است.');
+ const points=data.prices.map(p=>({time:Number(p[0]),price:Number(p[1])*usdToman})).filter(p=>Number.isFinite(p.time)&&Number.isFinite(p.price)&&p.price>0);
  const next=[];
- for(let i=0;i<count;i++){
-  const candle={time:Number(j.t[i]),open:Number(j.o[i])/10,high:Number(j.h[i])/10,low:Number(j.l[i])/10,close:Number(j.c[i])/10};
-  if([candle.time,candle.open,candle.high,candle.low,candle.close].every(Number.isFinite)&&candle.high>=candle.low)next.push(candle);
+ for(let i=1;i<points.length;i++){
+  const prev=points[i-1],cur=points[i];
+  next.push({time:Math.floor(cur.time/3600000)*3600,open:prev.price,high:Math.max(prev.price,cur.price),low:Math.min(prev.price,cur.price),close:cur.price});
  }
- if(next.length<2)throw new Error('داده کندلی معتبر کافی نیست.');
- candles=next;
- drawChart(candles,'tonChart');
- drawChart(candles,'sellTonChart');
+ if(next.length<2)throw new Error('داده نمودار کافی نیست.');
+ candles=next;drawChart(candles,'tonChart');drawChart(candles,'sellTonChart');
 }
 let marketBusy=false,candleBusy=false;
 async function refreshMarket(){
