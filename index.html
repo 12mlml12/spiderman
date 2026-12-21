@@ -572,21 +572,28 @@ async function fetchJsonWithTimeout(url,timeoutMs=12000){
  }finally{clearTimeout(timer)}
 }
 async function getLiveMarket(){
- // نرخ اصلی از سرور فروشگاه می‌آید: قیمت جهانی TON × نرخ لحظه‌ای تتر در بازار ایران.
- const data=await fetchJsonWithTimeout(CONFIG.apiBase+'/api/ton-rate?refresh=1',20000);
- if(!data?.success||!(Number(data.rateToman)>0))throw new Error(data?.error||'نرخ بازار از سرور دریافت نشد.');
- tonToman=Number(data.rateToman);
- tonUsd=Number(data.tonUsd)||null;
- usdtToman=Number(data.usdtToman)||null;
- if(tonUsd&&tonToman)starTonRate=CONFIG.starUsdRate/tonUsd;
- lastMarketUpdate=Number(data.updatedAt)||Date.now();
+ // دریافت مستقیم در مرورگر؛ بدون وابستگی به endpoint نرخ سرور فروشگاه.
+ const [coin,fx]=await Promise.all([
+  fetchJsonWithTimeout('https://api.coingecko.com/api/v3/simple/price?ids=the-open-network&vs_currencies=usd&precision=8',12000),
+  fetchJsonWithTimeout('https://open.er-api.com/v6/latest/USD',12000)
+ ]);
+ const liveTonUsd=Number(coin?.['the-open-network']?.usd);
+ const usdIrr=Number(fx?.rates?.IRR);
+ if(!(liveTonUsd>0)||!(usdIrr>0))throw new Error('منابع مستقیم نرخ پاسخ معتبر ندادند.');
+ tonUsd=liveTonUsd;
+ // نرخ ER-API به ریال است؛ برای نمایش تومان فقط یک‌بار بر ۱۰ تقسیم می‌شود.
+ usdtToman=usdIrr/10;
+ tonToman=Math.round(tonUsd*usdtToman);
+ if(!(tonToman>0))throw new Error('نرخ محاسبه‌شده TON معتبر نیست.');
+ starTonRate=CONFIG.starUsdRate/tonUsd;
+ lastMarketUpdate=Date.now();
  updatePrices();
  const status=document.getElementById('marketStatus');
- if(status)status.textContent='نرخ لحظه‌ای TON از سرور بازار دریافت شد.';
+ if(status)status.textContent='نرخ TON مستقیماً در سایت به‌روز شد · CoinGecko + نرخ ارز';
  const updated=document.getElementById('updatedAt');
  if(updated)updated.textContent='آخرین دریافت موفق: '+new Date(lastMarketUpdate).toLocaleTimeString('fa-IR');
- if(status&&data.stale)status.textContent='اختلال موقت منبع نرخ؛ آخرین نرخ معتبر نمایش داده می‌شود.';
 }
+
 async function getCandles(){
  // نمودار از تاریخچه قیمت جهانی TON ساخته می‌شود؛ برای تبدیل به تومان از نرخ USD/تومان همان API استفاده می‌کنیم.
  const data=await fetchJsonWithTimeout('https://api.coingecko.com/api/v3/coins/the-open-network/market_chart?vs_currency=usd&days=7&interval=hourly',15000);
