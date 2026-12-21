@@ -573,7 +573,7 @@ async function fetchJsonWithTimeout(url,timeoutMs=12000){
 }
 async function getLiveMarket(){
  // نرخ اصلی از سرور فروشگاه می‌آید: قیمت جهانی TON × نرخ لحظه‌ای تتر در بازار ایران.
- const data=await fetchJsonWithTimeout(CONFIG.apiBase+'/api/ton-rate',12000);
+ const data=await fetchJsonWithTimeout(CONFIG.apiBase+'/api/ton-rate?refresh=1',20000);
  if(!data?.success||!(Number(data.rateToman)>0))throw new Error(data?.error||'نرخ بازار از سرور دریافت نشد.');
  tonToman=Number(data.rateToman);
  tonUsd=Number(data.tonUsd)||null;
@@ -582,7 +582,7 @@ async function getLiveMarket(){
  lastMarketUpdate=Number(data.updatedAt)||Date.now();
  updatePrices();
  const status=document.getElementById('marketStatus');
- if(status)status.textContent='نرخ بازار TON از قیمت جهانی و نرخ تتر بازار ایران دریافت شد.';
+ if(status)status.textContent='نرخ لحظه‌ای TON از سرور بازار دریافت شد.';
  const updated=document.getElementById('updatedAt');
  if(updated)updated.textContent='آخرین دریافت موفق: '+new Date(lastMarketUpdate).toLocaleTimeString('fa-IR');
  if(status&&data.stale)status.textContent='اختلال موقت منبع نرخ؛ آخرین نرخ معتبر نمایش داده می‌شود.';
