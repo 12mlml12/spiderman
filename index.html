@@ -182,6 +182,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 
 #topupPanel input,#topupPanel select,#topupPanel textarea{width:100%;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0b1220;color:var(--white)}#topupPanel label{display:block;margin:12px 0;color:var(--muted);font-size:13px}.ledger-row,.topup-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.ledger-row small,.topup-row small{display:block;color:var(--muted);margin-top:4px}.ledger-plus{color:var(--green)}.ledger-minus{color:var(--red)}
+
+.comment-card{border:1px solid var(--line);background:#ffffff05;border-radius:13px;padding:13px;margin-top:9px}.comment-card b{font-size:12px;color:var(--cyan)}.comment-card p{font-size:13px;line-height:2;color:#e4eaf3;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.comment-date{font-size:10px;color:var(--muted);margin-right:8px}
 </style>
 </head>
 <body>
@@ -213,6 +215,11 @@ a,button{-webkit-tap-highlight-color:transparent}
       <article class="card"><div class="ico">◈</div><h3>ارز TON</h3><p>مشاهده نمودار تاریخی قیمت TON در ۷ روز اخیر، تبدیل ارزش دلاری به تومان و محاسبه قیمت فروش با سود فروشگاه.</p></article>
     </div>
     <div class="trust"><div><b>✓</b>محاسبه قیمت به تومان</div><div><b>↻</b>به‌روزرسانی نرخ بازار</div><div><b>⚡</b>ارتباط مستقیم با پشتیبانی</div></div>
+    <section class="extra-panel" id="commentsSection" style="max-width:850px;margin:38px auto 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2 style="margin:0 0 5px">نظرات مشتریان</h2><p class="lead" style="margin:0">نظرهای تأییدشده مشتریان Spider man</p></div><button class="btn ghost" type="button" onclick="loadPublicComments()">به‌روزرسانی</button></div>
+      <div id="publicCommentsList" style="margin-top:14px"><p class="lead">در حال دریافت نظرات…</p></div>
+      <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:16px"><h3 style="font-size:15px;margin:0 0 8px">ثبت نظر شما</h3><p class="lead">برای ثبت نظر ابتدا وارد حساب کاربری تلگرام شو. نظر پس از تأیید مدیریت نمایش داده می‌شود.</p><textarea id="newCommentText" maxlength="700" placeholder="تجربه‌ات از خرید یا پشتیبانی رو بنویس…" style="width:100%;min-height:95px;resize:vertical;background:#090f1a;color:white;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit"></textarea><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px"><small class="sub">حداقل ۳ و حداکثر ۷۰۰ کاراکتر</small><button class="btn red" type="button" onclick="submitPublicComment()">ارسال نظر برای بررسی</button></div></div>
+    </section>
 </div>
 </section>
 
@@ -717,6 +724,26 @@ async function sendOrder(item){
 document.getElementById('tonQty').addEventListener('input',calculateTon);
 document.getElementById('starQty').addEventListener('input',calculateStars);
 window.addEventListener('resize',()=>requestAnimationFrame(()=>{drawChart(candles,'tonChart');drawChart(candles,'sellTonChart')}));
+async function loadPublicComments(){
+ const root=document.getElementById('publicCommentsList');if(!root)return;
+ try{
+  const response=await fetch(CONFIG.apiBase+'/api/comments',{cache:'no-store'});
+  const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||'دریافت نظرات ناموفق بود.');
+  root.innerHTML=data.comments?.length?data.comments.map(c=>`<article class="comment-card"><b>${escapeHtml(c.name||'مشتری Spider man')}</b><span class="comment-date">${c.createdAt?new Date(c.createdAt).toLocaleDateString('fa-IR'):''}</span><p>${escapeHtml(c.text||'')}</p></article>`).join(''):'<p class="lead">هنوز نظری منتشر نشده است. اولین نفری باش که تجربه‌ات رو ثبت می‌کنی.</p>';
+ }catch(error){console.error('Public comments load failed:',error);root.innerHTML='<p class="lead">فعلاً دریافت نظرات ممکن نیست. دوباره تلاش کن.</p>';}
+}
+async function submitPublicComment(){
+ const field=document.getElementById('newCommentText');const text=field?.value.trim()||'';
+ if(!accountToken){toast('برای ثبت نظر ابتدا وارد حساب تلگرام شو.');showPage('account');mountTelegramLogin();return;}
+ if(text.length<3||text.length>700){toast('متن نظر باید بین ۳ تا ۷۰۰ کاراکتر باشد.');field?.focus();return;}
+ const button=document.querySelector('#commentsSection button[onclick="submitPublicComment()"]');if(button){button.disabled=true;button.textContent='در حال ارسال…';}
+ try{
+  const result=await accountFetch('/api/comments',{method:'POST',body:JSON.stringify({text})});
+  if(!result.success)throw new Error(result.error||'ارسال نظر انجام نشد.');
+  field.value='';toast('نظرت ثبت شد و پس از تأیید مدیریت نمایش داده می‌شود.');
+ }catch(error){toast(error.message||'ارسال نظر ناموفق بود.');}
+ finally{if(button){button.disabled=false;button.textContent='ارسال نظر برای بررسی';}}
+}
 renderCart();renderGifts();updateZoomLabel();consumeTelegramRegistration();drawChart(candles);drawChart(candles,'sellTonChart');refreshMarket();refreshCandles();
 setInterval(refreshMarket,CONFIG.refreshMs);setInterval(refreshCandles,CONFIG.candleRefreshMs);
 </script>
