@@ -270,11 +270,11 @@ a,button{-webkit-tap-highlight-color:transparent}
 </section>
 
 <section class="page" id="shop">
-  <div class="wrap store-head"><span class="eyebrow"><i class="pulse"></i> فروشگاه رسمی Spider man</span><h1>محصول موردنظرت رو انتخاب کن</h1><p>قیمت‌ها به تومان هستند. نرخ TON مستقیماً از بازار تومانی صرافی نوبیتکس دریافت و خودکار به‌روزرسانی می‌شود.</p></div>
+  <div class="wrap store-head"><span class="eyebrow"><i class="pulse"></i> فروشگاه رسمی Spider man</span><h1>محصول موردنظرت رو انتخاب کن</h1><p>قیمت‌ها به تومان هستند. نرخ TON از قیمت جهانی و نرخ تتر بازار ایران محاسبه و خودکار به‌روزرسانی می‌شود.</p></div>
   <div class="wrap grid">
     <article class="product">
       <div class="product-head"><div class="prod-name"><div class="ico">◈</div><div><h2>خرید و فروش TON / GRAM</h2><small>نمودار و نرخ بازار</small></div></div><span class="pill">LIVE</span></div>
-      <div class="sub">قیمت لحظه‌ای بازار نوبیتکس (GRAM معادل ۱:۱ TON)</div>
+      <div class="sub">قیمت بازار TON بر اساس TON/USD و USDT/IRT</div>
       <div class="bigprice" id="tonUsd">در حال دریافت…</div>
       <div class="sub" id="tonMarketToman">معادل تومانی بازار: —</div>
       <div class="status" style="margin-top:8px"><i class="pulse"></i><span id="marketStatus">در حال دریافت اطلاعات بازار…</span></div>
@@ -283,8 +283,16 @@ a,button{-webkit-tap-highlight-color:transparent}
       <div class="chart-meta"><span>کندل‌های یک‌ساعته · برای بزرگ‌نمایی از دکمه‌ها استفاده کن</span><span id="updatedAt">منبع: نوبیتکس</span></div>
       <div class="fieldrow"><input id="tonQty" type="number" min="0.0001" step="0.01" value="1" placeholder="مقدار TON"><button class="btn" onclick="calculateTon()">محاسبه</button></div>
       <div class="result"><span class="sub">قیمت فروش با ۲۰,۰۰۰ تومان سود روی هر TON</span><strong id="tonTotal">— تومان</strong></div>
-      <p class="note">مبنای قیمت، میانگین بهترین سفارش خرید و فروش بازار GRAM/IRT نوبیتکس (معادل ۱:۱ تون طبق تبدیل نوبیتکس) است؛ نرخ خام ریالی به تومان تبدیل می‌شود و ۲۰,۰۰۰ تومان سود فروشگاه به هر TON اضافه می‌شود. نرخ بازار تقریباً هر ۵ ثانیه بررسی می‌شود.</p>
+      <p class="note">مبنای قیمت، قیمت جهانی TON به دلار و میانگین سفارش خرید و فروش USDT/IRT نوبیتکس است؛ نرخ ریالی به تومان تبدیل می‌شود و ۲۰,۰۰۰ تومان سود فروشگاه به هر TON اضافه می‌شود. نرخ بازار هر ۳۰ ثانیه بررسی می‌شود.</p>
       <button class="btn widebtn" onclick="openTonPurchase()">ثبت سفارش خرید TON</button>
+    </article>
+
+    <article class="product">
+      <div class="product-head"><div class="prod-name"><div class="ico">👛</div><div><h2>باز کردن ولت TON</h2><small>ثبت درخواست فعال‌سازی کیف پول</small></div></div><span class="pill">WALLET</span></div>
+      <p class="lead">برای درخواست باز کردن کیف پول TON، این سرویس را به سبد خرید اضافه کن و سفارش را از حساب کاربری ثبت کن.</p>
+      <div class="result"><span class="sub">هزینه سرویس</span><strong id="walletOpenPrice">در حال دریافت نرخ…</strong></div>
+      <p class="note">هزینه شامل معادل ۰٫۱ TON با نرخ روز بازار، به‌علاوه ۲۰,۰۰۰ تومان هزینه خدمات است. پس از ثبت سفارش، پشتیبانی برای ادامه مراحل با تو هماهنگ می‌کند.</p>
+      <button class="btn widebtn" type="button" onclick="orderWalletOpening()">درخواست باز کردن ولت</button>
     </article>
 
     <article class="product">
@@ -299,18 +307,18 @@ a,button{-webkit-tap-highlight-color:transparent}
     </article>
 
     <article class="product wide">
-      <div class="product-head"><div class="prod-name"><div class="ico">🎁</div><div><h2>فروش گیفت‌های استارزی تلگرام</h2><small>قیمت بر اساس تعداد استارز هر گیفت + سود فروشگاه</small></div></div><span class="pill">TELEGRAM GIFTS</span></div>
+      <div class="product-head"><div class="prod-name"><div class="ico">🎁</div><div><h2>فروش گیفت‌های استارزی تلگرام</h2><small>قیمت‌های ویژه و محاسبه خودکار بر اساس نرخ بازار</small></div></div><span class="pill">TELEGRAM GIFTS</span></div>
       <div class="gift-grid" id="giftGrid"></div>
-      <p class="note">قیمت هر گیفت با نرخ استارز محاسبه می‌شود. نام و تعداد ستاره گیفت‌ها در آرایه GIFTS در کد قابل ویرایش است؛ موجودی و قیمت نهایی را پیش از ثبت سفارش با پشتیبانی هماهنگ کن.</p>
+      <p class="note">قیمت‌های ویژه تدی، رز، هدیه، کیک و الماس طبق تخفیف فروشگاه نمایش داده می‌شوند؛ قیمت جام با نرخ زنده TON و استارز محاسبه می‌شود.</p>
     </article>
 
     <article class="product wide">
       <div class="product-head"><div class="prod-name"><div class="ico">✦</div><div><h2>تلگرام پرمیوم</h2><small>درخواست خرید اشتراک</small></div></div><span class="pill">PREMIUM</span></div>
       <div class="premium-grid">
         <div class="premium unavailable"><b>پرمیوم ۱ ماهه</b><span>فعلاً قابل سفارش نیست</span><span class="availability">ناموجود</span><button type="button" disabled>ناموجود</button></div>
-        <div class="premium"><b>پرمیوم ۳ ماهه</b><span>ارسال به‌صورت گیفت</span><span class="availability">قابل سفارش</span><button onclick="sendOrder('تلگرام پرمیوم ۳ ماهه به‌صورت گیفت')">سفارش گیفت</button></div>
-        <div class="premium"><b>پرمیوم ۶ ماهه</b><span>ارسال به‌صورت گیفت</span><span class="availability">قابل سفارش</span><button onclick="sendOrder('تلگرام پرمیوم ۶ ماهه به‌صورت گیفت')">سفارش گیفت</button></div>
-        <div class="premium"><b>پرمیوم ۱۲ ماهه</b><span>ارسال به‌صورت گیفت</span><span class="availability">قابل سفارش</span><button onclick="sendOrder('تلگرام پرمیوم ۱۲ ماهه به‌صورت گیفت')">سفارش گیفت</button></div>
+        <div class="premium"><b>پرمیوم ۳ ماهه</b><span>ارسال به‌صورت گیفت</span><span class="availability">قیمت روز: استعلام از پشتیبانی</span><button onclick="sendOrder('تلگرام پرمیوم ۳ ماهه به‌صورت گیفت')">استعلام و سفارش</button></div>
+        <div class="premium"><b>پرمیوم ۶ ماهه</b><span>ارسال به‌صورت گیفت</span><span class="availability">قیمت روز: استعلام از پشتیبانی</span><button onclick="sendOrder('تلگرام پرمیوم ۶ ماهه به‌صورت گیفت')">استعلام و سفارش</button></div>
+        <div class="premium"><b>پرمیوم ۱۲ ماهه</b><span>ارسال به‌صورت گیفت</span><span class="availability">قیمت روز: استعلام از پشتیبانی</span><button onclick="sendOrder('تلگرام پرمیوم ۱۲ ماهه به‌صورت گیفت')">استعلام و سفارش</button></div>
       </div>
     </article>
   </div>
@@ -338,7 +346,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/tgs-player.js"></script>
 <script>
 /* ================= تنظیمات اصلی فروشگاه =================
-   منبع نرخ: بازارهای عمومی GRAM/IRT و USDT/IRT نوبیتکس؛ GRAM جایگزین ۱:۱ بازار TON شده است
+   منبع نرخ: قیمت جهانی TON/USD از CoinGecko و نرخ USDT/IRT بازار ایران از نوبیتکس
    سود TON: ۲۰,۰۰۰ تومان برای هر TON
    سود استارز/گیفت: ۲۰,۰۰۰ تومان به ازای هر بسته ۵۰ ستاره
 */
@@ -350,17 +358,17 @@ const CONFIG = {
   tonProfitTomanPerCoin: 20000,
   starProfitTomanPer50: 20000,
   starUsdRate: 0.015,
-  refreshMs: 5000,
+  refreshMs: 30000,
   candleRefreshMs: 60000
 };
 
 const GIFT_CDN = "https://denzyve.github.io/cdn-telegram-gifts/assets";
 const GIFTS = [
-  {name:"Teddy Bear",fa:"تدی",stars:15,id:"5170233102089322756"},
-  {name:"Rose",fa:"رز",stars:25,id:"5168103777563050263"},
-  {name:"Gift Box",fa:"جعبه هدیه",stars:25,id:"5170250947678437525"},
-  {name:"Cake",fa:"کیک",stars:50,id:"5170144170496491616"},
-  {name:"Diamond",fa:"الماس",stars:100,id:"5170521118301225164"},
+  {name:"Teddy Bear",fa:"تدی",stars:15,id:"5170233102089322756",fixedPriceToman:73000},
+  {name:"Rose",fa:"رز",stars:25,id:"5168103777563050263",fixedPriceToman:130000},
+  {name:"Gift Box",fa:"جعبه هدیه",stars:25,id:"5170250947678437525",fixedPriceToman:130000},
+  {name:"Cake",fa:"کیک",stars:50,id:"5170144170496491616",fixedPriceToman:255000},
+  {name:"Diamond",fa:"الماس",stars:100,id:"5170521118301225164",fixedPriceToman:485000},
   {name:"Trophy",fa:"جام",stars:1000,id:"5168043875654172773"}
 ];
 let tonToman=null,usdtToman=null,tonUsd=null,starTonRate=null,candles=[],lastMarketUpdate=0;
@@ -391,10 +399,21 @@ let currentAccount=null;
 let cart=JSON.parse(localStorage.getItem('spiderman_cart')||'[]');
 function moneyNumber(v){if(typeof v==='number')return Math.max(0,Math.round(v));const normalized=String(v||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));const n=Number(normalized.replace(/[^0-9.]/g,''));return Number.isFinite(n)?Math.max(0,Math.round(n)):0}
 function saveCart(){localStorage.setItem('spiderman_cart',JSON.stringify(cart));renderCart()}
-function addToCart(name,price,quantity=1){
+function addToCart(name,price,quantity=1,pricing=null){
  const key=name+'|'+price;const old=cart.find(x=>x.key===key);
- if(old)old.quantity+=quantity;else cart.push({key,name,price:moneyNumber(price),quantity});
+ if(old){old.quantity+=quantity;if(pricing)Object.assign(old,pricing)}else cart.push({key,name,price:moneyNumber(price),quantity,...(pricing||{})});
  saveCart();toast('به سبد خرید اضافه شد. برای ثبت نهایی وارد حساب کاربری شو.');
+}
+function repriceDynamicCart(){
+ let changed=false;
+ cart.forEach(item=>{
+  let next=null;
+  if(item.rateType==='stars'&&Number(item.stars)>=50){const base=starBaseToman(Number(item.stars));if(base!==null)next=Math.round(base+profitForStars(Number(item.stars)))}
+  if(item.rateType==='gift'){const gift=GIFTS.find(g=>g.fa===item.giftFa);if(gift){if(gift.fixedPriceToman)next=gift.fixedPriceToman;else{const base=starBaseToman(gift.stars);if(base!==null)next=Math.round(base+profitForStars(gift.stars))}}}
+  if(item.rateType==='walletOpen'&&tonToman!==null)next=Math.round(tonToman*0.1+20000);
+  if(next!==null&&next!==item.price){item.price=next;item.key=item.name+'|'+next;changed=true}
+ });
+ if(changed){localStorage.setItem('spiderman_cart',JSON.stringify(cart));renderCart()}
 }
 function removeCartItem(index){cart.splice(index,1);saveCart()}
 function renderCart(){
@@ -453,13 +472,21 @@ function renderGifts(){
  updateGiftPrices();
 }
 function updateGiftPrices(){
- GIFTS.forEach((g,i)=>{const el=document.getElementById('giftPrice'+i);if(el){const base=starBaseToman(g.stars);el.textContent=base===null?'نرخ در دسترس نیست':toman(base+profitForStars(g.stars));}});
+ GIFTS.forEach((g,i)=>{const el=document.getElementById('giftPrice'+i);if(el){const base=starBaseToman(g.stars);const price=Number(g.fixedPriceToman)>0?g.fixedPriceToman:(base===null?null:Math.round(base+profitForStars(g.stars)));el.textContent=price===null?'در انتظار نرخ بازار':(g.fixedPriceToman?'قیمت ویژه: ':'قیمت روز: ')+toman(price);}});
 }
 function calculateTon(){
  const q=Number(document.getElementById('tonQty').value),el=document.getElementById('tonTotal');
  if(!tonToman||!Number.isFinite(q)||q<=0){el.textContent='— تومان';return}
  el.textContent=toman(q*(tonToman+CONFIG.tonProfitTomanPerCoin));
 }
+function walletOpenPrice(){return tonToman===null?null:Math.round(tonToman*0.1+20000)}
+function updateWalletOpenPrice(){const el=document.getElementById('walletOpenPrice');if(el){const price=walletOpenPrice();el.textContent=price===null?'در انتظار نرخ بازار':toman(price)}}
+function orderWalletOpening(){
+ const price=walletOpenPrice();
+ if(price===null){toast('ابتدا منتظر دریافت نرخ روز TON بمان.');return}
+ addToCart('باز کردن ولت TON · شامل ۰٫۱ TON + هزینه خدمات',price,1,{rateType:'walletOpen'});
+}
+
 function calculateStars(){
  const q=Number(document.getElementById('starQty').value),el=document.getElementById('starTotal');
  if(!Number.isFinite(q)||q<50){toast('حداقل خرید ۵۰ استارز است.');document.getElementById('starQty').value=50;el.textContent='— تومان';return}
@@ -473,7 +500,7 @@ function updatePrices(){
    calculateSellTon();
   if(tonUsd)document.getElementById('tonUsd').textContent=usdFmt.format(tonUsd)+' USD';
   document.getElementById('starBase').textContent=starBaseToman(1)===null?'—':toman(starBaseToman(1))+' / هر استار';
-  calculateTon();calculateStars();updateGiftPrices();
+  calculateTon();calculateStars();updateGiftPrices();updateWalletOpenPrice();repriceDynamicCart();
  }
 }
 function drawChart(data,canvasId='tonChart'){
@@ -534,6 +561,7 @@ async function getLiveMarket(){
  if(status)status.textContent='نرخ بازار TON از قیمت جهانی و نرخ تتر بازار ایران دریافت شد.';
  const updated=document.getElementById('updatedAt');
  if(updated)updated.textContent='آخرین دریافت موفق: '+new Date(lastMarketUpdate).toLocaleTimeString('fa-IR');
+ if(status&&data.stale)status.textContent='اختلال موقت منبع نرخ؛ آخرین نرخ معتبر نمایش داده می‌شود.';
 }
 async function getCandles(){
  // نمودار از تاریخچه قیمت جهانی TON ساخته می‌شود؛ برای تبدیل به تومان از نرخ USD/تومان همان API استفاده می‌کنیم.
@@ -660,12 +688,12 @@ async function sendOrder(item){
   calculateStars();quantity=Number(document.getElementById('starQty').value);
   if(!Number.isFinite(quantity)||quantity<50){toast('حداقل خرید ۵۰ استارز است.');return}
   price=moneyNumber(document.getElementById('starTotal').textContent);
-  addToCart(item+' · '+quantity+' عدد',price,1);return;
+  addToCart(item+' · '+quantity+' عدد',price,1,{rateType:'stars',stars:quantity});return;
  }
  const gift=GIFTS.find(g=>item.includes(g.fa)&&item.includes('گیفت'));
- if(gift){const base=starBaseToman(gift.stars);if(base===null){toast('نرخ بازار هنوز دریافت نشده؛ کمی بعد تلاش کن.');return}price=Math.round(base+profitForStars(gift.stars));addToCart(item,price,1);return}
+ if(gift){const base=starBaseToman(gift.stars);if(base===null&&!gift.fixedPriceToman){toast('نرخ بازار هنوز دریافت نشده؛ کمی بعد تلاش کن.');return}price=Number(gift.fixedPriceToman)||Math.round(base+profitForStars(gift.stars));addToCart(item,price,1,{rateType:'gift',giftFa:gift.fa});return}
  const premiumMatch=item.match(/پرمیوم (۳|۶|۱۲) ماهه/);
- if(premiumMatch){addToCart(item,0,1);toast('محصول به سبد اضافه شد؛ قیمت نهایی با پشتیبانی هماهنگ می‌شود.');return}
+ if(premiumMatch){const msg='سلام، لطفاً قیمت روز '+item+' را اعلام کنید.';window.open(CONFIG.supportLinks[0]+'?text='+encodeURIComponent(msg),'_blank','noopener');return}
  addToCart(item,price,quantity);
 }
 
