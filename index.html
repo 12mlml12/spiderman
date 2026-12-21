@@ -235,11 +235,11 @@ a,button{-webkit-tap-highlight-color:transparent}
       <article class="extra-panel" id="sellTonPanel">
         <span class="eyebrow"><i class="pulse"></i> فروش سریع و مستقیم</span>
         <h2 style="margin-top:13px">فروش TON به ما</h2>
-        <p class="lead">نرخ نمایشی بازار GRAM/IRT نوبیتکس که در این نسخه به‌عنوان مبنای TON استفاده شده؛ بدون سود فروشگاه. پیش از معامله نرخ را بررسی کن.</p>
+        <p class="lead">نرخ بازار TON از صرافی تبدیل؛ بدون سود فروشگاه.</p>
         <div class="sub">نرخ هر TON</div>
         <div class="bigprice" id="sellTonRate">در حال دریافت…</div>
         <div class="status"><i class="pulse"></i><span id="sellTonStatus">در انتظار دریافت نرخ بازار</span></div>
-        <div class="chart-tools"><span>نمودار کندلی ۷ روز اخیر · منبع داده: نوبیتکس GRAM/IRT</span></div>
+        <div class="chart-tools"><span>نمودار کندلی ۷ روز اخیر · منبع داده: صرافی تبدیل</span></div>
         <div class="chart"><canvas id="sellTonChart" aria-label="نمودار کندلی نرخ TON" role="img"></canvas></div>
         <div class="fieldrow"><input id="sellTonQty" type="number" min="0.01" step="0.01" placeholder="مقدار TON برای فروش" value="1"><button class="btn" type="button" onclick="calculateSellTon()">محاسبه</button></div>
         <div class="result"><span class="sub">مبلغ تقریبی دریافتی</span><strong id="sellTonTotal">— تومان</strong></div>
@@ -277,7 +277,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 </section>
 
 <section class="page" id="shop">
-  <div class="wrap store-head"><span class="eyebrow"><i class="pulse"></i> فروشگاه رسمی Spider man</span><h1>محصول موردنظرت رو انتخاب کن</h1><p>قیمت‌ها به تومان هستند. نرخ TON از قیمت جهانی و نرخ تتر بازار ایران محاسبه و خودکار به‌روزرسانی می‌شود.</p></div>
+  <div class="wrap store-head"><span class="eyebrow"><i class="pulse"></i> فروشگاه رسمی Spider man</span><h1>محصول موردنظرت رو انتخاب کن</h1><p>قیمت‌ها به تومان هستند. نرخ بازار TON از صرافی تبدیل دریافت و خودکار به‌روزرسانی می‌شود.</p></div>
   <div class="wrap grid">
     <article class="product">
       <div class="product-head"><div class="prod-name"><div class="ico">◈</div><div><h2>خرید و فروش TON / GRAM</h2><small>نمودار و نرخ بازار</small></div></div><span class="pill">LIVE</span></div>
@@ -287,10 +287,10 @@ a,button{-webkit-tap-highlight-color:transparent}
       <div class="status" style="margin-top:8px"><i class="pulse"></i><span id="marketStatus">در حال دریافت اطلاعات بازار…</span></div>
       <div class="chart-tools" aria-label="کنترل بزرگ‌نمایی نمودار"><button type="button" onclick="zoomChart(1.35)" aria-label="بزرگ‌نمایی نمودار">＋ زوم</button><button type="button" onclick="zoomChart(1/1.35)" aria-label="کوچک‌نمایی نمودار">－ زوم</button><button type="button" onclick="resetChartZoom()">نمایش کامل</button><span id="zoomLabel">۷ روز</span></div>
       <div class="chart"><canvas id="tonChart" aria-label="نمودار کندل توخالی قیمت در بازه قابل زوم" role="img"></canvas></div>
-      <div class="chart-meta"><span>کندل‌های یک‌ساعته · برای بزرگ‌نمایی از دکمه‌ها استفاده کن</span><span id="updatedAt">منبع: نوبیتکس</span></div>
+      <div class="chart-meta"><span>کندل‌های یک‌ساعته · برای بزرگ‌نمایی از دکمه‌ها استفاده کن</span><span id="updatedAt">منبع: صرافی تبدیل</span></div>
       <div class="fieldrow"><input id="tonQty" type="number" min="0.0001" step="0.01" value="1" placeholder="مقدار TON"><button class="btn" onclick="calculateTon()">محاسبه</button></div>
       <div class="result"><span class="sub">قیمت فروش با ۲۰,۰۰۰ تومان سود روی هر TON</span><strong id="tonTotal">— تومان</strong></div>
-      <p class="note">مبنای قیمت، قیمت جهانی TON به دلار و میانگین سفارش خرید و فروش USDT/IRT نوبیتکس است؛ نرخ ریالی به تومان تبدیل می‌شود و ۲۰,۰۰۰ تومان سود فروشگاه به هر TON اضافه می‌شود. نرخ بازار هر ۳۰ ثانیه بررسی می‌شود.</p>
+      <p class="note">مبنای قیمت از بازار صرافی تبدیل دریافت می‌شود؛ اگر بازار مستقیم TON/IRT در دسترس نباشد، نرخ جهانی TON با نرخ USDT/IRT تبدیل محاسبه می‌شود. نمودار نرخ بازار را نشان می‌دهد و ۲۰,۰۰۰ تومان سود فروشگاه فقط به قیمت فروش هر TON اضافه می‌شود.</p>
       <button class="btn widebtn" onclick="openTonPurchase()">ثبت سفارش خرید TON</button>
     </article>
 
@@ -336,10 +336,10 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="wrap section" style="padding-top:0">
     <div class="extra-grid" style="max-width:850px;margin:auto">
       <article class="extra-panel">
-        <div id="loginArea"><h2>حساب کاربری Spider man</h2><p class="lead">برای ساخت حساب و اتصال شماره تلفن، از طریق ربات تلگرام اقدام کن. شماره فقط با تأیید خودت ارسال می‌شود.</p><button class="btn red" type="button" onclick="registerAccountWithBot()">ساخت حساب کاربری با شماره تلگرام</button><p class="note">با زدن دکمه به ربات منتقل می‌شوی؛ سپس دکمه «ارسال شماره تلفن من» را لمس کن. اگر قبلاً حساب داری، می‌توانی از ورود سریع تلگرام پایین استفاده کنی.</p><div id="telegramLoginWidget" style="margin-top:12px"></div></div>
+        <div id="loginArea"><h2>👤 حساب کاربری Spider man</h2><p class="lead">برای ورود امن، اول از طریق ربات و با شماره تلفن متصل به تلگرامت ثبت‌نام کن. بعد از ثبت‌نام، از بخش «حساب کاربری» ربات روی «ورود به حساب سایت» بزن تا مستقیم وارد پنلت بشی. 🕷</p><a class="btn red" href="https://t.me/spider_mana_bot?start=account" target="_blank" rel="noopener">📲 ورود به ربات و ساخت / ورود به حساب</a><p class="note">🔒 شماره فقط با انتخاب خودت در ربات ارسال می‌شه. ورود سایت از لینک یک‌بارمصرف و امن ربات انجام می‌شه؛ نیازی به واردکردن دوباره شماره یا کد نیست.</p></div>
         <div id="profileArea" style="display:none"><h2>پروفایل من</h2><div class="result"><span>نام کاربری</span><strong id="accountName">—</strong></div><p class="sub" id="accountUsername"></p><div class="result"><span>موجودی کیف پول</span><strong id="accountBalance">۰ تومان</strong></div><button class="btn ghost" onclick="refreshAccountData()">به‌روزرسانی حساب</button> <button class="btn ghost" onclick="logoutTelegram()">خروج از حساب</button></div>
       </article>
-      <article class="extra-panel" id="topupPanel"><h2>افزایش موجودی</h2><p class="lead">درخواست شارژ با کارت‌به‌کارت یا TON ثبت می‌شود. مبلغ فقط پس از بررسی و تأیید مدیریت به موجودی اضافه خواهد شد.</p><div class="buy-form"><label>روش شارژ<select id="topupMethod" onchange="switchTopupMethod()"><option value="card">کارت‌به‌کارت با ارسال رسید</option><option value="ton">TON با بررسی دستی تراکنش</option></select></label><div id="cardTopupFields"><label>مبلغ (تومان)<input id="topupAmount" type="number" min="1000" step="1000" placeholder="مثلاً ۱۰۰۰۰۰"></label><label>تصویر رسید پرداخت<input id="topupReceipt" type="file" accept="image/jpeg,image/png,image/webp"></label><label>توضیحات (اختیاری)<textarea id="topupNote" placeholder="چهار رقم آخر کارت یا توضیح پرداخت"></textarea></label></div><div id="tonTopupFields" style="display:none"><label>مقدار TON<input id="topupTonAmount" type="number" min="0.001" step="0.001" placeholder="مثلاً ۱"></label><label>شناسه تراکنش / TX Hash (اختیاری)<input id="topupTxHash" type="text" placeholder="شناسه تراکنش"></label><p class="note">پس از انتقال، درخواست را ثبت کن. تأیید پرداخت TON به‌صورت دستی توسط مدیریت انجام می‌شود.</p></div><button class="btn widebtn" onclick="submitTopup()">ثبت درخواست افزایش موجودی</button></div><div id="topupHistory"><p class="lead">برای مشاهده درخواست‌ها وارد حساب تلگرام شو.</p></div></article>
+      <article class="extra-panel" id="topupPanel"><h2>افزایش موجودی</h2><p class="lead">درخواست شارژ با کارت‌به‌کارت یا TON ثبت می‌شود. مبلغ فقط پس از بررسی و تأیید مدیریت به موجودی اضافه خواهد شد.</p><p id="topupKycNotice" class="note">کارت‌به‌کارت فقط برای حساب‌های احراز هویت‌شده فعال است. سقف هر واریزی: ۴٬۰۰۰٬۰۰۰ تومان.</p><div class="buy-form"><label>روش شارژ<select id="topupMethod" onchange="switchTopupMethod()"><option value="card">کارت‌به‌کارت با ارسال رسید</option><option value="ton">TON با بررسی دستی تراکنش</option></select></label><div id="cardTopupFields"><label>مبلغ (تومان)<input id="topupAmount" type="number" min="1000" max="4000000" step="1000" placeholder="مثلاً ۱۰۰۰۰۰"></label><label>تصویر رسید پرداخت<input id="topupReceipt" type="file" accept="image/jpeg,image/png,image/webp"></label><label>توضیحات (اختیاری)<textarea id="topupNote" placeholder="چهار رقم آخر کارت یا توضیح پرداخت"></textarea></label></div><div id="tonTopupFields" style="display:none"><label>مقدار TON<input id="topupTonAmount" type="number" min="0.001" step="0.001" placeholder="مثلاً ۱"></label><label>شناسه تراکنش / TX Hash (اختیاری)<input id="topupTxHash" type="text" placeholder="شناسه تراکنش"></label><p class="note">پس از انتقال، درخواست را ثبت کن. تأیید پرداخت TON به‌صورت دستی توسط مدیریت انجام می‌شود.</p></div><button class="btn widebtn" onclick="submitTopup()">ثبت درخواست افزایش موجودی</button></div><div id="topupHistory"><p class="lead">برای مشاهده درخواست‌ها وارد حساب تلگرام شو.</p></div></article>
       <article class="extra-panel"><h2>گردش حساب</h2><div id="ledgerList"><p class="lead">هنوز تراکنشی ثبت نشده است.</p></div></article>
       <article class="extra-panel"><h2>سبد خرید</h2><div id="cartItems"><p class="lead">سبد خریدت خالیه.</p></div><div class="result"><span>جمع سبد</span><strong id="cartTotal">۰ تومان</strong></div><div class="buy-form"><label>توضیحات سفارش (اختیاری)<textarea id="cartDetails" placeholder="مثلاً آیدی تلگرام یا توضیحات تکمیلی"></textarea></label><button class="btn widebtn" onclick="checkoutCart()">ثبت سفارش و ارسال برای مدیریت</button></div></article>
       <article class="extra-panel" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>تاریخچه و پیگیری سفارش‌ها</h2><button class="btn ghost" onclick="loadMyOrders()">به‌روزرسانی</button></div><div id="ordersList"><p class="lead">برای مشاهده سفارش‌ها ابتدا وارد حساب تلگرام شو.</p></div></article>
@@ -353,7 +353,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/tgs-player.js"></script>
 <script>
 /* ================= تنظیمات اصلی فروشگاه =================
-   منبع نرخ: قیمت جهانی TON/USD از CoinGecko و نرخ USDT/IRT بازار ایران از نوبیتکس
+   منبع نرخ: بازار TON/IRT صرافی تبدیل؛ در صورت نبود بازار مستقیم، TON/USD به‌همراه USDT/IRT تبدیل
    سود TON: ۲۰,۰۰۰ تومان برای هر TON
    سود استارز/گیفت: ۲۰,۰۰۰ تومان به ازای هر بسته ۵۰ ستاره
 */
@@ -392,7 +392,7 @@ function showPage(id){
  requestAnimationFrame(()=>{
   if(id==='shop') drawChart(candles,'tonChart');
   if(id==='sellTon') drawChart(candles,'sellTonChart');
-  if(id==='account'){renderCart();mountTelegramLogin();if(accountToken){if(!currentAccount)accountFetch('/api/account').then(d=>{currentAccount=d.user;showAccountProfile()}).catch(()=>logoutTelegram());loadMyOrders();refreshAccountData().catch(e=>toast(e.message));}}
+  if(id==='account'){renderCart();if(accountToken){if(!currentAccount)accountFetch('/api/account').then(d=>{currentAccount=d.user;showAccountProfile()}).catch(()=>logoutTelegram());loadMyOrders();refreshAccountData().catch(e=>toast(e.message));}}
  });
 }
 document.querySelectorAll('.links button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
@@ -431,13 +431,7 @@ function renderCart(){
  document.getElementById('cartTotal').textContent=toman(cart.reduce((n,x)=>n+x.price*x.quantity,0));
 }
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function registerAccountWithBot(){
- try{
-  const r=await fetch(CONFIG.apiBase+'/api/auth/register/start',{method:'POST',headers:{'Content-Type':'application/json'}});
-  const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'شروع ساخت حساب ناموفق بود.');
-  window.location.href=d.botUrl;
- }catch(e){console.error(e);toast(e.message||'ارتباط با سرور برقرار نشد.');}
-}
+function registerAccountWithBot(){window.open('https://t.me/spider_mana_bot?start=account','_blank','noopener');}
 async function consumeTelegramRegistration(){
  const params=new URLSearchParams(window.location.search);const ticket=params.get('tg_auth');if(!ticket)return;
  try{
@@ -448,12 +442,6 @@ async function consumeTelegramRegistration(){
   showPage('account');showAccountProfile();await loadMyOrders();toast('حساب کاربری با موفقیت ساخته و متصل شد.');
  }catch(e){console.error(e);toast(e.message||'ورود ناموفق بود.');}
 }
-async function telegramLoginCallback(data){
- try{const r=await fetch(CONFIG.apiBase+'/api/auth/telegram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'ورود انجام نشد');accountToken=d.token;localStorage.setItem(ACCOUNT_TOKEN_KEY,accountToken);currentAccount=d.user;showAccountProfile();await Promise.all([loadMyOrders(),refreshAccountData()]);toast('ورود با موفقیت انجام شد.');}
- catch(e){console.error(e);toast(e.message||'ورود تلگرام ناموفق بود.');}
-}
-window.telegramLoginCallback=telegramLoginCallback;
-function mountTelegramLogin(){const root=document.getElementById('telegramLoginWidget');if(!root||root.dataset.ready)return;root.dataset.ready='1';const script=document.createElement('script');script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';script.setAttribute('data-telegram-login','spider_mana_bot');script.setAttribute('data-size','large');script.setAttribute('data-userpic','false');script.setAttribute('data-request-access','write');script.setAttribute('data-onauth','telegramLoginCallback(user)');root.appendChild(script)}
 function showAccountProfile(){document.getElementById('loginArea').style.display='none';document.getElementById('profileArea').style.display='block';document.getElementById('accountName').textContent=[currentAccount?.first_name,currentAccount?.last_name].filter(Boolean).join(' ')||'کاربر تلگرام';document.getElementById('accountUsername').textContent=currentAccount?.username?'@'+currentAccount.username:'بدون یوزرنیم';refreshAccountData().catch(e=>toast(e.message));}
 function logoutTelegram(){accountToken='';currentAccount=null;localStorage.removeItem(ACCOUNT_TOKEN_KEY);document.getElementById('loginArea').style.display='block';document.getElementById('profileArea').style.display='none';document.getElementById('ordersList').innerHTML='<p class="lead">برای مشاهده سفارش‌ها ابتدا وارد حساب تلگرام شو.</p>';toast('از حساب خارج شدی.');}
 async function accountFetch(path,options={}){const r=await fetch(CONFIG.apiBase+path,{...options,headers:{'Content-Type':'application/json','Authorization':'Bearer '+accountToken,...(options.headers||{})}});const d=await r.json();if(!r.ok)throw new Error(d.error||'ارتباط با سرور ناموفق بود');return d}
@@ -461,16 +449,17 @@ async function refreshAccountData(){
  if(!accountToken)return;
  const [summary,ledger]=await Promise.all([accountFetch('/api/account/summary'),accountFetch('/api/account/ledger')]);
  const balance=document.getElementById('accountBalance');if(balance)balance.textContent=toman(summary.balance||0);
+ const kycNotice=document.getElementById('topupKycNotice');if(kycNotice)kycNotice.textContent=summary.verified?'✅ احراز هویتت تأیید شده است. سقف هر واریزی کارت‌به‌کارت ۴٬۰۰۰٬۰۰۰ تومان است. اطلاعات کارت را از بخش حساب کاربری ربات دریافت کن.':'🔒 برای کارت‌به‌کارت ابتدا باید از بخش حساب کاربری ربات درخواست احراز هویت بدهی. پس از تأیید مدیریت، اطلاعات کارت در ربات نمایش داده می‌شود. سقف هر واریزی: ۴٬۰۰۰٬۰۰۰ تومان.';
  const tops=document.getElementById('topupHistory');if(tops)tops.innerHTML=summary.topups?.length?summary.topups.map(x=>`<div class="topup-row"><div><b>${x.method==='card'?'کارت‌به‌کارت':'TON'} · ${escapeHtml(x.amountLabel||'')}</b><small>کد ${escapeHtml(x.id)} · ${new Date(x.createdAt).toLocaleString('fa-IR')}</small></div><span class="order-status ${x.status}">${x.status==='approved'?'تأیید و شارژ شد':x.status==='rejected'?'رد شد':'در انتظار بررسی'}</span></div>`).join(''):'<p class="lead">درخواست شارژی ثبت نشده است.</p>';
  const led=document.getElementById('ledgerList');if(led)led.innerHTML=ledger.entries?.length?ledger.entries.map(x=>`<div class="ledger-row"><div><b>${escapeHtml(x.description||'تراکنش')}</b><small>${new Date(x.createdAt).toLocaleString('fa-IR')}</small></div><strong class="${Number(x.amount)>=0?'ledger-plus':'ledger-minus'}">${Number(x.amount)>=0?'+':'−'}${toman(Math.abs(Number(x.amount)||0))}</strong></div>`).join(''):'<p class="lead">هنوز تراکنشی ثبت نشده است.</p>';
 }
 function switchTopupMethod(){const ton=document.getElementById('topupMethod').value==='ton';document.getElementById('cardTopupFields').style.display=ton?'none':'block';document.getElementById('tonTopupFields').style.display=ton?'block':'none';}
 async function submitTopup(){
- if(!accountToken){toast('ابتدا با تلگرام وارد حساب شو.');mountTelegramLogin();return}
+ if(!accountToken){toast('برای ادامه، از ربات وارد حساب کاربری شو.');registerAccountWithBot();return}
  const method=document.getElementById('topupMethod').value;let body;
  if(method==='card'){
   const amountToman=moneyNumber(document.getElementById('topupAmount').value),file=document.getElementById('topupReceipt').files[0];
-  if(amountToman<1000){toast('مبلغ باید حداقل ۱۰۰۰ تومان باشد.');return}if(!file){toast('تصویر رسید پرداخت را انتخاب کن.');return}if(file.size>3*1024*1024){toast('حجم تصویر باید کمتر از ۳ مگابایت باشد.');return}
+  if(amountToman<1000||amountToman>4000000){toast('مبلغ کارت‌به‌کارت باید بین ۱٬۰۰۰ تا ۴٬۰۰۰٬۰۰۰ تومان باشد.');return}if(!file){toast('تصویر رسید پرداخت را انتخاب کن.');return}if(file.size>3*1024*1024){toast('حجم تصویر باید کمتر از ۳ مگابایت باشد.');return}
   const receipt=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('خواندن تصویر رسید ناموفق بود.'));reader.readAsDataURL(file)});
   body={method:'card',amountToman,receipt,note:document.getElementById('topupNote').value.trim()};
  }else{
@@ -480,9 +469,9 @@ async function submitTopup(){
  try{const d=await accountFetch('/api/topups',{method:'POST',body:JSON.stringify(body)});toast('درخواست شارژ با کد '+d.id+' ثبت شد؛ پس از تأیید مدیریت موجودی اضافه می‌شود.');document.getElementById('topupAmount').value='';document.getElementById('topupReceipt').value='';document.getElementById('topupNote').value='';document.getElementById('topupTonAmount').value='';document.getElementById('topupTxHash').value='';await refreshAccountData();}
  catch(e){toast(e.message||'ثبت درخواست شارژ ناموفق بود.');}
 }
-async function loadMyOrders(){if(!accountToken){toast('ابتدا با تلگرام وارد شو.');return}try{const d=await accountFetch('/api/my-orders');document.getElementById('ordersList').innerHTML=d.orders.length?d.orders.map(o=>`<div class="order-row"><div><b>${escapeHtml(o.type||'سفارش')}</b><small>کد: ${escapeHtml(o.id)} · ${new Date(o.createdAt).toLocaleString('fa-IR')}</small></div><span class="order-status ${o.status}">${o.status==='approved'?'تأیید شده':o.status==='rejected'?'رد شده':'در انتظار بررسی'}</span></div>`).join(''):'<p class="lead">هنوز سفارشی ثبت نکردی.</p>';}catch(e){toast(e.message)}}
+async function loadMyOrders(){if(!accountToken){toast('ابتدا با تلگرام وارد شو.');return}try{const d=await accountFetch('/api/my-orders');document.getElementById('ordersList').innerHTML=d.orders.length?d.orders.map(o=>`<div class="order-row"><div><b>${escapeHtml(o.type||'سفارش')}</b><small>کد: ${escapeHtml(o.id)} · ${new Date(o.createdAt).toLocaleString('fa-IR')}</small></div><span class="order-status ${o.status}">${o.status==='completed'?'✅ دریافت شد':o.status==='shipped'?'📦 ارسال شد':o.status==='rejected'?'❌ رد شده':'⏳ در انتظار بررسی'}</span></div>`).join(''):'<p class="lead">هنوز سفارشی ثبت نکردی.</p>';}catch(e){toast(e.message)}}
 async function checkoutCart(){
- if(!accountToken){toast('برای ثبت سفارش ابتدا با تلگرام وارد شو.');mountTelegramLogin();return}
+ if(!accountToken){toast('برای ثبت سفارش، اول از ربات وارد حساب کاربری شو.');registerAccountWithBot();return}
  if(!cart.length){toast('سبد خرید خالیه.');return}
  try{const d=await accountFetch('/api/account/orders',{method:'POST',body:JSON.stringify({items:cart.map(x=>({name:x.name,quantity:x.quantity,price:x.price})),details:{توضیحات:document.getElementById('cartDetails').value.trim()||'ندارد'}})});cart=[];saveCart();document.getElementById('cartDetails').value='';toast('سفارش '+d.order.id+' ثبت شد.');await loadMyOrders();}catch(e){toast(e.message)}
 }
@@ -571,44 +560,55 @@ async function fetchJsonWithTimeout(url,timeoutMs=12000){
   return await response.json();
  }finally{clearTimeout(timer)}
 }
+function orderbookToman(book){
+ if(!book||book.status==='failed')return null;
+ const ask=Number(book.asks?.[0]?.[0]);
+ const bid=Number(book.bids?.[0]?.[0]);
+ const last=Number(book.lastTradePrice);
+ const rial=Number.isFinite(ask)&&ask>0&&Number.isFinite(bid)&&bid>0
+  ?(ask+bid)/2:(Number.isFinite(last)&&last>0?last:null);
+ return rial===null?null:rial/10; // قیمت API ریال است؛ نمایش سایت تومان است.
+}
 async function getLiveMarket(){
- // دریافت مستقیم در مرورگر؛ بدون وابستگی به endpoint نرخ سرور فروشگاه.
- const [coin,fx]=await Promise.all([
-  fetchJsonWithTimeout('https://api.coingecko.com/api/v3/simple/price?ids=the-open-network&vs_currencies=usd&precision=8',12000),
-  fetchJsonWithTimeout('https://open.er-api.com/v6/latest/USD',12000)
- ]);
- const liveTonUsd=Number(coin?.['the-open-network']?.usd);
- const usdIrr=Number(fx?.rates?.IRR);
- if(!(liveTonUsd>0)||!(usdIrr>0))throw new Error('منابع مستقیم نرخ پاسخ معتبر ندادند.');
- tonUsd=liveTonUsd;
- // نرخ ER-API به ریال است؛ برای نمایش تومان فقط یک‌بار بر ۱۰ تقسیم می‌شود.
- usdtToman=usdIrr/10;
- tonToman=Math.round(tonUsd*usdtToman);
- if(!(tonToman>0))throw new Error('نرخ محاسبه‌شده TON معتبر نیست.');
- starTonRate=CONFIG.starUsdRate/tonUsd;
+ // ابتدا پاسخ یک‌جای بازارها و در صورت نبودن نماد، endpoint اختصاصی را امتحان می‌کنیم.
+ let all=null;
+ try{all=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/all')}catch(e){/* fallback پایین‌تر */}
+ let gramBook=all?.GRAMIRT;
+ let usdtBook=all?.USDTIRT;
+ if(!gramBook){
+  gramBook=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/GRAMIRT');
+ }
+ if(!usdtBook){
+  try{usdtBook=await fetchJsonWithTimeout('https://apiv2.nobitex.ir/v3/orderbook/USDTIRT')}catch(e){/* قیمت دلاری اختیاری است */}
+ }
+ const t=orderbookToman(gramBook),u=orderbookToman(usdtBook);
+ if(!t)throw new Error('بازار GRAMIRT در پاسخ نوبیتکس موجود نیست یا داده معتبر ندارد.');
+ tonToman=t;
+ if(u)usdtToman=u;
+ tonUsd=(usdtToman&&tonToman)?tonToman/usdtToman:null;
+ if(starTonRate===null&&tonUsd)starTonRate=CONFIG.starUsdRate/tonUsd;
  lastMarketUpdate=Date.now();
  updatePrices();
  const status=document.getElementById('marketStatus');
- if(status)status.textContent='نرخ TON مستقیماً در سایت به‌روز شد · CoinGecko + نرخ ارز';
+ if(status)status.textContent='نرخ زنده از نوبیتکس';
  const updated=document.getElementById('updatedAt');
  if(updated)updated.textContent='آخرین دریافت موفق: '+new Date(lastMarketUpdate).toLocaleTimeString('fa-IR');
 }
-
 async function getCandles(){
- // نمودار از تاریخچه قیمت جهانی TON ساخته می‌شود؛ برای تبدیل به تومان از نرخ USD/تومان همان API استفاده می‌کنیم.
- const data=await fetchJsonWithTimeout('https://api.coingecko.com/api/v3/coins/the-open-network/market_chart?vs_currency=usd&days=7&interval=hourly',15000);
- if(!Array.isArray(data?.prices)||data.prices.length<2)throw new Error('تاریخچه قیمت TON در دسترس نیست.');
- let usdToman=usdtToman;
- if(!(usdToman>0)&&tonToman>0&&tonUsd>0)usdToman=tonToman/tonUsd;
- if(!(usdToman>0))throw new Error('نرخ تبدیل دلار به تومان هنوز دریافت نشده است.');
- const points=data.prices.map(p=>({time:Number(p[0]),price:Number(p[1])*usdToman})).filter(p=>Number.isFinite(p.time)&&Number.isFinite(p.price)&&p.price>0);
+ const to=Math.floor(Date.now()/1000),from=to-7*24*60*60;
+ const url=`https://apiv2.nobitex.ir/market/udf/history?symbol=GRAMIRT&resolution=60&from=${from}&to=${to}`;
+ const j=await fetchJsonWithTimeout(url,15000);
+ if(j.s!=='ok'||!Array.isArray(j.t)||!j.t.length)throw new Error('برای این بازه کندلی از نوبیتکس دریافت نشد.');
+ const count=Math.min(j.t.length,j.o?.length||0,j.h?.length||0,j.l?.length||0,j.c?.length||0);
  const next=[];
- for(let i=1;i<points.length;i++){
-  const prev=points[i-1],cur=points[i];
-  next.push({time:Math.floor(cur.time/3600000)*3600,open:prev.price,high:Math.max(prev.price,cur.price),low:Math.min(prev.price,cur.price),close:cur.price});
+ for(let i=0;i<count;i++){
+  const candle={time:Number(j.t[i]),open:Number(j.o[i])/10,high:Number(j.h[i])/10,low:Number(j.l[i])/10,close:Number(j.c[i])/10};
+  if([candle.time,candle.open,candle.high,candle.low,candle.close].every(Number.isFinite)&&candle.high>=candle.low)next.push(candle);
  }
- if(next.length<2)throw new Error('داده نمودار کافی نیست.');
- candles=next;drawChart(candles,'tonChart');drawChart(candles,'sellTonChart');
+ if(next.length<2)throw new Error('داده کندلی معتبر کافی نیست.');
+ candles=next;
+ drawChart(candles,'tonChart');
+ drawChart(candles,'sellTonChart');
 }
 let marketBusy=false,candleBusy=false;
 async function refreshMarket(){
@@ -733,15 +733,18 @@ document.getElementById('starQty').addEventListener('input',calculateStars);
 window.addEventListener('resize',()=>requestAnimationFrame(()=>{drawChart(candles,'tonChart');drawChart(candles,'sellTonChart')}));
 async function loadPublicComments(){
  const root=document.getElementById('publicCommentsList');if(!root)return;
+ root.innerHTML='<p class="lead">💬 داریم نظرها رو دریافت می‌کنیم…</p>';
  try{
-  const response=await fetch(CONFIG.apiBase+'/api/comments',{cache:'no-store'});
-  const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||'دریافت نظرات ناموفق بود.');
-  root.innerHTML=data.comments?.length?data.comments.map(c=>`<article class="comment-card"><b>${escapeHtml(c.name||'مشتری Spider man')}</b><span class="comment-date">${c.createdAt?new Date(c.createdAt).toLocaleDateString('fa-IR'):''}</span><p>${escapeHtml(c.text||'')}</p></article>`).join(''):'<p class="lead">هنوز نظری منتشر نشده است. اولین نفری باش که تجربه‌ات رو ثبت می‌کنی.</p>';
- }catch(error){console.error('Public comments load failed:',error);root.innerHTML='<p class="lead">فعلاً دریافت نظرات ممکن نیست. دوباره تلاش کن.</p>';}
+  const response=await fetch(CONFIG.apiBase+'/api/comments?ts='+Date.now(),{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
+  const raw=await response.text();let data;
+  try{data=JSON.parse(raw)}catch(_){throw new Error('پاسخ سرور قابل خواندن نیست؛ کمی بعد دوباره تلاش کن.')}
+  if(!response.ok||!data.success||!Array.isArray(data.comments))throw new Error(data.error||'دریافت نظرها انجام نشد.');
+  root.innerHTML=data.comments.length?data.comments.map(c=>`<article class="comment-card"><b>${escapeHtml(c.name||'مشتری Spider man')}</b><span class="comment-date">${c.createdAt?new Date(c.createdAt).toLocaleDateString('fa-IR'):''}</span><p>${escapeHtml(c.text||'')}</p></article>`).join(''):'<p class="lead">💬 هنوز نظری منتشر نشده؛ به‌زودی اولین تجربه‌ها رو اینجا می‌بینی.</p>';
+ }catch(error){console.error('Public comments load failed:',error);root.innerHTML='<p class="lead">😕 فعلاً دریافت نظرها ممکن نشد.</p><button class="btn ghost" type="button" onclick="loadPublicComments()">تلاش دوباره</button>';}
 }
 async function submitPublicComment(){
  const field=document.getElementById('newCommentText');const text=field?.value.trim()||'';
- if(!accountToken){toast('برای ثبت نظر ابتدا وارد حساب تلگرام شو.');showPage('account');mountTelegramLogin();return;}
+ if(!accountToken){toast('برای ثبت نظر ابتدا وارد حساب تلگرام شو.');showPage('account');registerAccountWithBot();return;}
  if(text.length<3||text.length>700){toast('متن نظر باید بین ۳ تا ۷۰۰ کاراکتر باشد.');field?.focus();return;}
  const button=document.querySelector('#commentsSection button[onclick="submitPublicComment()"]');if(button){button.disabled=true;button.textContent='در حال ارسال…';}
  try{
@@ -751,7 +754,7 @@ async function submitPublicComment(){
  }catch(error){toast(error.message||'ارسال نظر ناموفق بود.');}
  finally{if(button){button.disabled=false;button.textContent='ارسال نظر برای بررسی';}}
 }
-renderCart();renderGifts();updateZoomLabel();consumeTelegramRegistration();drawChart(candles);drawChart(candles,'sellTonChart');refreshMarket();refreshCandles();
+renderCart();renderGifts();updateZoomLabel();consumeTelegramRegistration();loadPublicComments();drawChart(candles);drawChart(candles,'sellTonChart');refreshMarket();refreshCandles();
 setInterval(refreshMarket,CONFIG.refreshMs);setInterval(refreshCandles,CONFIG.candleRefreshMs);
 </script>
 </body>
