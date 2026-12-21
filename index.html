@@ -329,7 +329,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="wrap section" style="padding-top:0">
     <div class="extra-grid" style="max-width:850px;margin:auto">
       <article class="extra-panel">
-        <div id="loginArea"><h2>ورود با تلگرام</h2><p class="lead">برای اتصال حساب، دکمه زیر را بزن. اگر پنجره ورود نمایش داده نشد، دامنه سایت باید در BotFather برای ربات تنظیم شده باشد.</p><div id="telegramLoginWidget"></div><p class="note">ورود فقط از طریق ویجت رسمی تلگرام انجام می‌شود.</p></div>
+        <div id="loginArea"><h2>حساب کاربری Spider man</h2><p class="lead">برای ساخت حساب و اتصال شماره تلفن، از طریق ربات تلگرام اقدام کن. شماره فقط با تأیید خودت ارسال می‌شود.</p><button class="btn red" type="button" onclick="registerAccountWithBot()">ساخت حساب کاربری با شماره تلگرام</button><p class="note">با زدن دکمه به ربات منتقل می‌شوی؛ سپس دکمه «ارسال شماره تلفن من» را لمس کن. اگر قبلاً حساب داری، می‌توانی از ورود سریع تلگرام پایین استفاده کنی.</p><div id="telegramLoginWidget" style="margin-top:12px"></div></div>
         <div id="profileArea" style="display:none"><h2>پروفایل من</h2><div class="result"><span>نام کاربری</span><strong id="accountName">—</strong></div><p class="sub" id="accountUsername"></p><div class="result"><span>موجودی کیف پول</span><strong id="accountBalance">۰ تومان</strong></div><button class="btn ghost" onclick="refreshAccountData()">به‌روزرسانی حساب</button> <button class="btn ghost" onclick="logoutTelegram()">خروج از حساب</button></div>
       </article>
       <article class="extra-panel" id="topupPanel"><h2>افزایش موجودی</h2><p class="lead">درخواست شارژ با کارت‌به‌کارت یا TON ثبت می‌شود. مبلغ فقط پس از بررسی و تأیید مدیریت به موجودی اضافه خواهد شد.</p><div class="buy-form"><label>روش شارژ<select id="topupMethod" onchange="switchTopupMethod()"><option value="card">کارت‌به‌کارت با ارسال رسید</option><option value="ton">TON با بررسی دستی تراکنش</option></select></label><div id="cardTopupFields"><label>مبلغ (تومان)<input id="topupAmount" type="number" min="1000" step="1000" placeholder="مثلاً ۱۰۰۰۰۰"></label><label>تصویر رسید پرداخت<input id="topupReceipt" type="file" accept="image/jpeg,image/png,image/webp"></label><label>توضیحات (اختیاری)<textarea id="topupNote" placeholder="چهار رقم آخر کارت یا توضیح پرداخت"></textarea></label></div><div id="tonTopupFields" style="display:none"><label>مقدار TON<input id="topupTonAmount" type="number" min="0.001" step="0.001" placeholder="مثلاً ۱"></label><label>شناسه تراکنش / TX Hash (اختیاری)<input id="topupTxHash" type="text" placeholder="شناسه تراکنش"></label><p class="note">پس از انتقال، درخواست را ثبت کن. تأیید پرداخت TON به‌صورت دستی توسط مدیریت انجام می‌شود.</p></div><button class="btn widebtn" onclick="submitTopup()">ثبت درخواست افزایش موجودی</button></div><div id="topupHistory"><p class="lead">برای مشاهده درخواست‌ها وارد حساب تلگرام شو.</p></div></article>
@@ -424,6 +424,23 @@ function renderCart(){
  document.getElementById('cartTotal').textContent=toman(cart.reduce((n,x)=>n+x.price*x.quantity,0));
 }
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function registerAccountWithBot(){
+ try{
+  const r=await fetch(CONFIG.apiBase+'/api/auth/register/start',{method:'POST',headers:{'Content-Type':'application/json'}});
+  const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'شروع ساخت حساب ناموفق بود.');
+  window.location.href=d.botUrl;
+ }catch(e){console.error(e);toast(e.message||'ارتباط با سرور برقرار نشد.');}
+}
+async function consumeTelegramRegistration(){
+ const params=new URLSearchParams(window.location.search);const ticket=params.get('tg_auth');if(!ticket)return;
+ try{
+  const r=await fetch(CONFIG.apiBase+'/api/auth/bot/consume',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticket})});
+  const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'لینک ورود معتبر نیست یا قبلاً استفاده شده است.');
+  accountToken=d.token;localStorage.setItem(ACCOUNT_TOKEN_KEY,accountToken);currentAccount=d.user;
+  history.replaceState({},'',window.location.pathname+window.location.hash);
+  showPage('account');showAccountProfile();await loadMyOrders();toast('حساب کاربری با موفقیت ساخته و متصل شد.');
+ }catch(e){console.error(e);toast(e.message||'ورود ناموفق بود.');}
+}
 async function telegramLoginCallback(data){
  try{const r=await fetch(CONFIG.apiBase+'/api/auth/telegram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'ورود انجام نشد');accountToken=d.token;localStorage.setItem(ACCOUNT_TOKEN_KEY,accountToken);currentAccount=d.user;showAccountProfile();await Promise.all([loadMyOrders(),refreshAccountData()]);toast('ورود با موفقیت انجام شد.');}
  catch(e){console.error(e);toast(e.message||'ورود تلگرام ناموفق بود.');}
@@ -700,7 +717,7 @@ async function sendOrder(item){
 document.getElementById('tonQty').addEventListener('input',calculateTon);
 document.getElementById('starQty').addEventListener('input',calculateStars);
 window.addEventListener('resize',()=>requestAnimationFrame(()=>{drawChart(candles,'tonChart');drawChart(candles,'sellTonChart')}));
-renderCart();renderGifts();updateZoomLabel();drawChart(candles);drawChart(candles,'sellTonChart');refreshMarket();refreshCandles();
+renderCart();renderGifts();updateZoomLabel();consumeTelegramRegistration();drawChart(candles);drawChart(candles,'sellTonChart');refreshMarket();refreshCandles();
 setInterval(refreshMarket,CONFIG.refreshMs);setInterval(refreshCandles,CONFIG.candleRefreshMs);
 </script>
 </body>
