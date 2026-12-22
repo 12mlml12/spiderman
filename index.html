@@ -460,7 +460,7 @@ async function submitTopup(){
  if(method==='card'){
   const amountToman=moneyNumber(document.getElementById('topupAmount').value),file=document.getElementById('topupReceipt').files[0];
   if(amountToman<1000||amountToman>4000000){toast('مبلغ کارت‌به‌کارت باید بین ۱٬۰۰۰ تا ۴٬۰۰۰٬۰۰۰ تومان باشد.');return}if(!file){toast('تصویر رسید پرداخت را انتخاب کن.');return}if(file.size>3*1024*1024){toast('حجم تصویر باید کمتر از ۳ مگابایت باشد.');return}
-  const receipt=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('خواندن تصویر رسید ناموفق بود.'));reader.readAsDataURL(file)});
+  const receipt=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=async()=>{try{const img=new Image();img.onload=()=>{const max=1500,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',0.78));};img.onerror=()=>reject(new Error('بازکردن تصویر رسید ناموفق بود.'));img.src=reader.result;}catch(e){reject(e)}};reader.onerror=()=>reject(new Error('خواندن تصویر رسید ناموفق بود.'));reader.readAsDataURL(file)});
   body={method:'card',amountToman,receipt,note:document.getElementById('topupNote').value.trim()};
  }else{
   const amountTon=Number(document.getElementById('topupTonAmount').value);if(!Number.isFinite(amountTon)||amountTon<=0){toast('مقدار TON معتبر وارد کن.');return}
