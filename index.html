@@ -126,8 +126,35 @@ footer{border-top:1px solid var(--line);padding:24px 0;background:#07090d;color:
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:0;padding:40px 0 60px}.hero-copy{text-align:center}.hero-copy p{margin:0 auto}.actions{justify-content:center}.hero-art{height:390px}.module-grid{grid-template-columns:1fr 1fr}.module:first-child{grid-column:span 2;grid-row:auto;min-height:260px}.product{grid-column:span 12}.gift-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.premium-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sell-layout{grid-template-columns:1fr}}
 @media(max-width:650px){.nav{height:70px;gap:7px}.brand{font-size:13px;letter-spacing:1px;gap:8px}.brand-mark{width:37px;height:37px;font-size:20px}.links{display:none;position:absolute;top:70px;right:4%;left:4%;padding:8px;background:#10151e;border:1px solid var(--line);flex-direction:column;box-shadow:var(--shadow)}.links.open{display:flex}.links button{text-align:right}.menu{display:block;margin-right:auto;border:1px solid var(--line);background:#ffffff08;color:white;padding:7px 10px}.mobile-shortcuts{display:flex;gap:5px}.mobile-shortcuts button{border:1px solid var(--line);background:#ffffff08;color:white;padding:7px 8px;font-size:10px}.nav>.btn{display:none}.home-shell{padding-top:22px}.home-kicker{font-size:8px}.hero{min-height:auto;padding:45px 0 55px}.hero h1{font-size:clamp(43px,13vw,67px);letter-spacing:-2.5px}.hero p{font-size:12px}.hero-art{height:320px}.web-stage{width:min(340px,85vw)}.float{padding:10px 12px}.float b{font-size:10px}.float small{font-size:9px}.f1{top:10px}.f2{bottom:10px}.section-intro{display:block}.section-intro p{margin-top:9px}.module-grid{grid-template-columns:1fr}.module:first-child{grid-column:auto;min-height:230px}.module{min-height:155px}.trust{display:grid;grid-template-columns:1fr}.store-head{padding:36px 0 20px}.store-head h1{font-size:34px}.grid{gap:10px}.product{padding:17px}.prod-name h2{font-size:14px}.chart{height:180px}.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gift-featured{grid-column:span 2}.extra-grid,#account .extra-grid{grid-template-columns:1fr}.extra-grid>.extra-panel,#account .extra-grid>.extra-panel{grid-column:auto!important}#commentsSection{margin-top:45px!important}#publicCommentsList{grid-template-columns:1fr}.comment-card{min-height:120px}.comment-form{padding:15px}.fieldrow{gap:6px}.fieldrow .btn{padding:11px 12px}.bigprice{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Recent orders ticker */
+.recent-orders-bar{position:relative;z-index:20;background:#111720;border-bottom:1px solid #ffffff18}
+.recent-orders-inner{width:min(1240px,92%);min-height:43px;margin:auto;display:flex;align-items:center;gap:18px}
+.recent-orders-label{flex:0 0 auto;display:flex;align-items:center;gap:8px;color:var(--lime);font-size:11px;font-weight:800;white-space:nowrap}
+.recent-orders-label i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 7px #d6ff7380}
+.recent-orders-window{overflow:hidden;min-width:0;flex:1;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.recent-orders-track{display:flex;align-items:center;gap:34px;width:max-content;min-height:43px;animation:ordersTicker 34s linear infinite}
+.recent-order-item{color:#c6ccd5;font-size:11px;white-space:nowrap}
+.recent-order-item b{color:#fff;font-weight:800}
+.recent-order-item:before{content:"✦";color:var(--red);margin-left:9px}
+@keyframes ordersTicker{to{transform:translateX(50%)}}
+.recent-orders-window:hover .recent-orders-track{animation-play-state:paused}
+/* Performance-friendly overrides */
+header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#090b10}
+.float{backdrop-filter:none;-webkit-backdrop-filter:none}
+body:after{display:none}
+:root{--shadow:0 12px 30px #0005}
+@media(max-width:700px){
+ .recent-orders-inner{gap:11px;min-height:40px}
+ .recent-orders-label{font-size:10px}
+ .recent-orders-track{min-height:40px;animation-duration:42s}
+ .web-stage{animation:none}
+ .web-ring{animation:none}
+ .float{animation:none}
+}
+@media(prefers-reduced-motion:reduce){.recent-orders-track{animation:none;flex-wrap:wrap;width:auto;white-space:normal}}
 </style>
-<script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/tgs-player.js"></script>
+<script defer src="https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/tgs-player.js"></script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -136,6 +163,17 @@ footer{border-top:1px solid var(--line);padding:24px 0;background:#07090d;color:
  <div class="mobile-shortcuts"><button type="button" onclick="openMobileCart()">🛒 <b id="mobileCartCount">۰</b></button><button type="button" onclick="openMobileAccount()">👤 حساب</button></div>
  <button class="btn ghost" onclick="showPage('account')">حساب و سبد <span id="cartCount">۰</span></button><button class="btn red" onclick="showPage('shop')">شروع خرید ↗</button><button class="menu" id="menuBtn" aria-label="منو">☰</button>
 </div></header>
+
+<!-- نوار سفارش‌های اخیر -->
+<section class="recent-orders-bar" aria-label="سفارش‌های اخیر">
+  <div class="recent-orders-inner">
+    <span class="recent-orders-label"><i></i> سفارش‌های اخیر</span>
+    <div class="recent-orders-window"><div class="recent-orders-track" id="recentOrdersTrack">
+      <span class="recent-order-item">در حال دریافت سفارش‌های اخیر…</span>
+    </div></div>
+  </div>
+</section>
+
 <main>
 <section class="page active" id="home">
  <div class="wrap home-shell">
@@ -647,6 +685,46 @@ setInterval(refreshMarket,CONFIG.refreshMs);setInterval(refreshCandles,CONFIG.ca
  document.querySelectorAll('.module,.product,.gift,.premium,.comment-card').forEach(el=>{
   el.addEventListener('touchstart',e=>{const t=e.touches[0],r=el.getBoundingClientRect(),x=(t.clientX-r.left)/r.width-.5;el.style.setProperty('--touch-depth',x.toFixed(2))},{passive:true});
  });
+})();
+
+/* دریافت سفارش‌های اخیر از API عمومی؛ در نبود داده، پیام صادقانه نمایش داده می‌شود. */
+(function(){
+  const track=document.getElementById('recentOrdersTrack');
+  if(!track) return;
+  const endpoint=(typeof CONFIG!=='undefined' && CONFIG.apiBase ? CONFIG.apiBase : 'https://spidermana-bot.fadehost.app')+'/api/recent-orders';
+  const faNumber=n=>{try{return Number(n).toLocaleString('fa-IR')}catch(e){return String(n)}};
+  function render(items){
+    if(!Array.isArray(items)||!items.length){
+      track.innerHTML='<span class="recent-order-item">هنوز سفارش عمومی برای نمایش ثبت نشده است.</span>';
+      track.style.animation='none';return;
+    }
+    const safe=items.slice(0,20).map(o=>{
+      const amount=o.quantity??o.amount??o.stars??'';
+      const rawType=String(o.type??o.service??o.product??'').toLowerCase();
+      let label='سفارش';
+      if(/star|استار/.test(rawType)) label='استارز';
+      else if(/gift|گیفت/.test(rawType)) label='گیفت';
+      else if(/premium|پرمیوم/.test(rawType)) label='پرمیوم';
+      else if(/ton/.test(rawType)) label='TON';
+      const value=amount!=='' ? faNumber(amount)+' ' : '';
+      return '<span class="recent-order-item"><b>'+value+label+'</b> خریداری شد</span>';
+    }).join('');
+    track.innerHTML=safe+safe;
+    track.style.animation='';
+  }
+  async function load(){
+    try{
+      const res=await fetch(endpoint,{headers:{'Accept':'application/json'},cache:'no-store'});
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const data=await res.json();
+      render(Array.isArray(data)?data:(data.orders||data.items||[]));
+    }catch(e){
+      track.innerHTML='<span class="recent-order-item">نمایش سفارش‌های اخیر پس از فعال‌سازی سرویس در دسترس خواهد بود.</span>';
+      track.style.animation='none';
+    }
+  }
+  load();
+  setInterval(load,60000);
 })();
 </script>
 
